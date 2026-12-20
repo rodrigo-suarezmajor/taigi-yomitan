@@ -21,6 +21,11 @@ and import them in Yomitan under Settings → Dictionaries → Import. They upda
 Set Yomitan's language to Chinese. To sort results by frequency, pick 台語詞頻 as the frequency sorting
 dictionary.
 
+## What to watch
+
+[WATCHLIST.md](WATCHLIST.md) lists about 280 YouTube videos with Taigi Hanji subtitles, sorted from
+children's programmes to full-length films, to use with these dictionaries.
+
 ## What an entry looks like
 
 - **One entry per word.** All readings of a written form sit in one entry, the most common reading first
