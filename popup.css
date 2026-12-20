@@ -1,31 +1,45 @@
 /* Taigi profile – Yomitan custom popup CSS (Settings → Appearance → Custom CSS).
    Makes the dictionary's tone-coloured line (Hanji by spoken tone + Tâi-lô by written tone)
-   the top of each entry instead of Yomitan's own uncoloured headword. */
+   the top of each entry instead of Yomitan's own uncoloured headword.
+   Works whatever the order of the dictionaries is. */
 
-/* 1. Hide Yomitan's headword + reading when the entry's first definition has a coloured line
+/* 1. Hide Yomitan's headword + reading when the entry has a coloured line
       (entries without one keep the normal headword) */
-.entry:has(.definition-item:first-child [data-sc-taigi="head"]) .headword-list {
+.entry:has([data-sc-taigi="head"]) .headword-list {
     display: none;
 }
 
-/* 2. Coloured line once per entry: large in the first definition, hidden in the others */
-.definition-item:first-child [data-sc-taigi="head"] {
-    font-size: 1.6em;
-    line-height: 1.3;
-    margin-bottom: 0.3em !important;
+/* 2. 教育部 definitions come first in an entry, each with its own coloured line (all its readings):
+      the first one large, further ones (千: tshian 文 / tshing 白) a bit smaller */
+.definition-list {
+    display: flex;
+    flex-direction: column;
 }
-.definition-item:not(:first-child) [data-sc-taigi="head"] {
+.definition-item[data-dictionary="教育部台語辭典"] {
+    order: -1;
+}
+[data-sc-taigi="head"] {
     display: none;
 }
-/* 2b. A word with several 教育部 entries (千: tshian 文 / tshing 白): each further 教育部 entry keeps its
-       own coloured line, so every reading is visible with its definition */
-.definition-item:not(:first-child)[data-dictionary="教育部台語辭典"] [data-sc-taigi="head"] {
+.definition-item[data-dictionary="教育部台語辭典"] [data-sc-taigi="head"] {
     display: block;
     font-size: 1.25em;
     line-height: 1.3;
 }
+.definition-item[data-dictionary="教育部台語辭典"]:not(.definition-item[data-dictionary="教育部台語辭典"] ~ .definition-item) [data-sc-taigi="head"] {
+    font-size: 1.6em;
+    margin-bottom: 0.3em !important;
+}
 
-/* 3. Dictionary label below its definition, so the coloured line sits at the very top */
+/* 3. Entries without a 教育部 definition: the first definition's coloured line, large */
+.entry:not(:has(.definition-item[data-dictionary="教育部台語辭典"])) .definition-item:first-child [data-sc-taigi="head"] {
+    display: block;
+    font-size: 1.6em;
+    line-height: 1.3;
+    margin-bottom: 0.3em !important;
+}
+
+/* 4. Dictionary label below its definition, so the coloured line sits at the very top */
 .definition-item-content {
     display: flex;
     flex-direction: column;
