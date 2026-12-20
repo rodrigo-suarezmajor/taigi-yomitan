@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-20.4"
+REV = "2026-12-20.5"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -60,7 +60,7 @@ def html_to_nodes(html):
     return nodes
 
 
-PLAIN = False  # True while building the public 教育部 dictionary: no tone colours, entries as published
+PLAIN = PUBLIC  # release builds carry no tone colours
 
 
 def toned(hanji, tailo):
@@ -192,7 +192,8 @@ def write_dict(name, title, description, attribution, entries):
             with open(os.path.join(OUT, f"{name}.index.json"), "w", encoding="utf-8") as f:
                 json.dump(index, f, ensure_ascii=False)
         z.writestr("index.json", json.dumps(index, ensure_ascii=False))
-        z.writestr("styles.css", STYLES)
+        if not PLAIN:
+            z.writestr("styles.css", STYLES)
         for i in range(0, len(entries), 10000):
             z.writestr(f"term_bank_{i // 10000 + 1}.json", json.dumps(entries[i:i + 10000], ensure_ascii=False))
     print(f"{path}: {len(entries)} entries, {os.path.getsize(path) // 1024} KiB")
@@ -206,9 +207,6 @@ def rows(fname):
 # ---------- 1. 教育部臺灣台語常用詞辭典 ----------
 def build_moe():
     # Kept as published (CC BY-ND): one entry per dictionary entry and reading, in the dictionary's order.
-    # The public build (--public) also leaves out the tone colours.
-    global PLAIN
-    PLAIN = PUBLIC
     plain_entries, seen = [], set()
     for r in rows("KauiokpooTaigiSutian.csv"):
         seq = int(r["DictWordID"])
@@ -242,7 +240,6 @@ def build_moe():
                 if h and (h, rd, hseq) not in seen:
                     seen.add((h, rd, hseq))
                     plain_entries.append([h, rd if rd != h else "", "", "", score, [sc(content)], hseq, ""])
-    PLAIN = False
     write_dict(
         "taigi-moe", "教育部台語辭典",
         "教育部臺灣台語常用詞辭典 — 漢字台文、教育部羅馬拼音、華文解說kap例句。",
@@ -284,3 +281,85 @@ build_pairs(
     "iTaigiHoataiTuichiautian.csv", "taigi-itaigi", "iTaigi 華台對照典",
     "iTaigi 華台對照典 — 台語詞kap對應華文。",
     "iTaigi, CC0. Data via ChhoeTaigi 找台語.", 2_000_000)
+
+
+# ---------- 4. Maryknoll 台英辭典 / 5. Embree 台英辭典 (Taigi -> English) ----------
+# These two list words by romanization only, with a Mandarin equivalent (HoaBun). To find them from Hanji
+# text, each entry gets the Taigi Hanji that the other three dictionaries write for the same Tâi-lô reading
+# (preferring the form equal to, or sharing a character with, the Mandarin equivalent); if no dictionary
+# has the reading, the Mandarin equivalent itself is the headword. The romanization is a headword too.
+def reading_key(s):
+    return re.sub(r"[\s\-]+", "-", clean_reading(s)).strip("-")
+
+
+HANJI_ONLY = re.compile(r"^[\u3400-\u9fff\uf900-\ufaff\U00020000-\U0003ffff]+$")
+
+
+def hanji_by_reading():
+    idx = {}
+    for fname in ("KauiokpooTaigiSutian.csv", "TaihoaSoanntengTuichiautian.csv", "iTaigiHoataiTuichiautian.csv"):
+        for r in rows(fname):
+            forms = [x.strip() for x in re.split(r"[/、]", r.get("HanLoTaibunKip") or "") if HANJI_ONLY.match(x.strip())]
+            for rd in (r.get("KipUnicode") or "").split("/"):
+                k = reading_key(rd)
+                if k:
+                    for h in forms:
+                        idx.setdefault(k, []).append(h)  # 教育部 forms come first
+    return {k: list(dict.fromkeys(v)) for k, v in idx.items()}
+
+
+def build_english(fname, name, title, description, attribution, seq_offset, idx):
+    entries, seen, n_dict, n_hoa = [], set(), 0, 0
+    for r in rows(fname):
+        eng = (r.get("EngBun") or "").strip()
+        if not eng:
+            continue
+        seq = seq_offset + int(r["DictWordID"])
+        rds = readings(r["KipUnicode"])
+        hoabun = [x.strip() for x in re.split(r"[/、,，;；]", r.get("HoaBun") or "") if x.strip()]
+        heads = []
+        for rd in rds:
+            cands = idx.get(reading_key(rd), [])
+            same = [h for h in cands if h in hoabun]
+            share = [h for h in cands if any(set(h) & set(x) for x in hoabun)]
+            heads += same or share[:2] or cands[:1]
+        heads = list(dict.fromkeys(heads))
+        if heads:
+            n_dict += 1
+        else:
+            heads = [x for x in hoabun if HANJI_ONLY.match(x)][:1]
+            n_hoa += bool(heads)
+        content = []
+        pos = (r.get("Abbreviation") or "").strip()
+        first = [{"tag": "span", "style": {"fontSize": "80%", "color": "#888", "marginRight": "0.4em"}, "content": f"[{pos}]"}] if pos else []
+        content.append({"tag": "div", "content": first + [eng]})
+        if r.get("HoaBun"):
+            content.append(line("華語：", r["HoaBun"], SMALL))
+        for label, col in (("Classifier: ", "NounClassifier"), ("Reduplication: ", "Reduplication"),
+                           ("Synonym: ", "Synonym"), ("Cf. ", "Confer")):
+            if (r.get(col) or "").strip():
+                content.append(line(label, r[col].strip(), SMALL))
+        if r.get("PojUnicode"):
+            content.append(line("白話字：", "、".join(readings(r["PojUnicode"])), {**SMALL, "color": "#888"}))
+        gloss = [sc(content)]
+        for rd in rds or [""]:
+            for h in heads + ([rd] if rd else []):
+                if (h, rd, seq) not in seen:
+                    seen.add((h, rd, seq))
+                    entries.append([h, rd if rd != h else "", "", "", 0, gloss, seq, ""])
+    print(f"{name}: Hanji from the Taigi dictionaries for {n_dict} entries, from the Mandarin equivalent for {n_hoa}")
+    write_dict(name, title, description, attribution, entries)
+
+
+ENG = [("MaryknollTaiengSutian.csv", "taigi-maryknoll", "Maryknoll 台英辭典",
+        "Maryknoll Taiwanese-English Dictionary (1976): Taigi words with English definitions.",
+        "Maryknoll Language Service Center, CC BY-NC-SA 3.0 TW. Data via ChhoeTaigi 找台語. Hanji headwords added "
+        "by matching the reading against 教育部台語辭典, 台華線頂對照典 and iTaigi.", 3_000_000),
+       ("EmbreeTaiengSutian.csv", "taigi-embree", "Embree 台英辭典",
+        "Bernard L. M. Embree, A Dictionary of Southern Min (1973): Taigi words with English definitions.",
+        "Bernard L. M. Embree, CC BY-NC-SA 3.0 TW. Data via ChhoeTaigi 找台語 (digitized by 楊允言). Hanji headwords "
+        "added by matching the reading against 教育部台語辭典, 台華線頂對照典 and iTaigi.", 4_000_000)]
+if all(os.path.exists(os.path.join(DATA, e[0])) for e in ENG):
+    _idx = hanji_by_reading()
+    for e in ENG:
+        build_english(*e, _idx)

@@ -1,9 +1,9 @@
 # Taigi (Taiwanese Hokkien) dictionaries for Yomitan · 台語 Yomitan 辭典
 
-Yomitan dictionaries for reading Taiwanese Hokkien (台語 / Tâi-gí) written in Hanji, with Mandarin
-definitions, Tâi-lô readings and tone colours.
+Yomitan dictionaries for reading Taiwanese Hokkien (台語 / Tâi-gí) written in Hanji, with Mandarin or
+English definitions and Tâi-lô readings.
 
-台語漢字 → 華語對譯，附台羅拼音佮聲調色彩。
+台語漢字 → 華語、英語對譯，附台羅拼音。
 
 ## Download
 
@@ -16,6 +16,8 @@ and import them in Yomitan under Settings → Dictionaries → Import. They upda
 | `taigi-moe.zip` | 教育部臺灣台語常用詞辭典: Mandarin definitions, parts of speech, Taigi example sentences | 30,644 | CC BY-ND 3.0 TW |
 | `taigi-taihoa.zip` | 台華線頂對照典: Taigi words with their Mandarin equivalents | 91,349 | CC BY-SA 4.0 |
 | `taigi-itaigi.zip` | iTaigi 華台對照典: community-contributed modern words | 20,864 | CC0 |
+| `taigi-maryknoll.zip` | Maryknoll 台英辭典 (1976): Taigi words with English definitions | 55,903 | CC BY-NC-SA 3.0 TW |
+| `taigi-embree.zip` | Embree 台英辭典 (1973): English definitions, parts of speech, classifiers | 36,800 | CC BY-NC-SA 3.0 TW |
 | `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~27,000 | see below |
 
 Set Yomitan's language to Chinese. To sort results by frequency, pick 台語詞頻 as the frequency sorting
@@ -30,15 +32,10 @@ children's programmes to full-length films, to use with these dictionaries.
 
 - **Entries as in the source dictionaries.** One entry per dictionary entry and reading.
 - **Headword = Hanji, reading = Tâi-lô** (教育部臺灣台語羅馬字拼音, lowercase). POJ is shown in the entry.
-- **Tone colours.** Each entry starts with a coloured line: the Hanji coloured by the tone you actually
-  say (after tone sandhi), the Tâi-lô by the written tone. Colours follow the light and dark theme.
-
-  The sandhi rules are in `tones.py` (general sandhi, neutral-tone particles, directional complements;
-  after 駱嘉鵬, 台灣閩南語的連讀變調和語言節奏). They are rule-based, so expect some mistakes.
-- The 教育部 dictionary is the exception: it is kept as published, with one entry per dictionary entry and
-  reading and without tone colours.
-- `popup.css` is optional custom CSS for Yomitan (Settings → Appearance → Custom CSS) that shows the
-  coloured line in place of Yomitan's own headword.
+- **The two English dictionaries** list words by romanization only. So that they can be found from Hanji
+  text, each entry also gets the Hanji that the other three dictionaries write for the same reading; where
+  none of them has the reading, the Mandarin equivalent given in the dictionary is used. The romanization
+  itself can be looked up too. A few of these Hanji matches will be wrong for words that sound alike.
 
 ## Frequency list
 
@@ -59,7 +56,7 @@ The file holds ranks only, no corpus text.
 Needs Python 3 and the source CSVs from [ChhoeTaigi](https://github.com/ChhoeTaigi/ChhoeTaigiDatabase).
 
 ```bash
-mkdir data && for f in KauiokpooTaigiSutian TaihoaSoanntengTuichiautian iTaigiHoataiTuichiautian; do curl -sSL -o data/$f.csv https://raw.githubusercontent.com/ChhoeTaigi/ChhoeTaigiDatabase/master/ChhoeTaigiDatabase/ChhoeTaigi_$f.csv; done
+mkdir data && for f in KauiokpooTaigiSutian TaihoaSoanntengTuichiautian iTaigiHoataiTuichiautian MaryknollTaiengSutian EmbreeTaiengSutian; do curl -sSL -o data/$f.csv https://raw.githubusercontent.com/ChhoeTaigi/ChhoeTaigiDatabase/master/ChhoeTaigiDatabase/ChhoeTaigi_$f.csv; done
 ```
 
 ```bash
@@ -81,6 +78,9 @@ python3 build_taigi_yomitan.py --public data dist-public
     only converted to the Yomitan format; `taigi-moe.zip` stays under that licence.
   - 台華線頂對照典: 鄭良偉、楊允言 et al., CC BY-SA 4.0. `taigi-taihoa.zip` is shared under the same licence.
   - iTaigi 華台對照典: CC0.
+  - Maryknoll 台英辭典: Maryknoll Language Service Center, CC BY-NC-SA 3.0 TW. Embree 台英辭典: Bernard L. M.
+    Embree, digitized by 楊允言, CC BY-NC-SA 3.0 TW. Both zips are shared under that licence (non-commercial).
 - Frequency counts: 教育部臺灣閩南語字詞頻調查 corpus (楊允言 2009), Taigi subtitle tracks and MozTW CC0
   sentences. Word counts only.
-- Code in this repository (build scripts, `tones.py`, `popup.css`): MIT.
+- Code in this repository: MIT. Built without `--public`, the scripts add tone colours to the entries
+  (`tones.py`; `popup.css` is matching custom CSS for Yomitan's popup).
