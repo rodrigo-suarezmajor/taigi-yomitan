@@ -19,14 +19,14 @@ and import them in Yomitan under Settings → Dictionaries → Import. They upda
 | `taigi-maryknoll.zip` | Maryknoll 台英辭典 (1976): Taigi words with English definitions | 55,903 | CC BY-NC-SA 3.0 TW |
 | `taigi-embree.zip` | Embree 台英辭典 (1973): English definitions, parts of speech, classifiers | 36,800 | CC BY-NC-SA 3.0 TW |
 | `taigi-lomaji.zip` | 台羅索引: find words by Tâi-lô typed without tone marks (`tng-khi`, `tng khi`, `tngkhi` → 轉去 tńg-khì) | 71,637 spellings | index of the three Mandarin dictionaries |
-| `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~27,000 | see below |
+| `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~28,000 | see below |
 
 Set Yomitan's language to Chinese. To sort results by frequency, pick 台語詞頻 as the frequency sorting
 dictionary.
 
 ## What to watch
 
-[WATCHLIST.md](WATCHLIST.md) lists about 280 YouTube videos with Taigi Hanji subtitles, sorted from
+[WATCHLIST.md](WATCHLIST.md) lists 473 YouTube videos with Taigi Hanji subtitles, sorted from
 children's programmes to full-length films, to use with these dictionaries.
 
 ## What an entry looks like
@@ -46,7 +46,8 @@ literary count:
 - **Written:** word counts from the 教育部臺灣閩南語字詞頻調查 corpus (楊允言 2009,
   [Taiwanese-Corpus/Ungian_2009_KIPsupin](https://github.com/Taiwanese-Corpus/Ungian_2009_KIPsupin)):
   folk stories, drama, interviews, songs, novels, textbooks.
-- **Spoken:** about 500,000 words of Taigi subtitles (公視台語台 and other channels) and
+- **Spoken:** about 880,000 words of Taigi subtitles (公視台語台 and other channels; only tracks that
+  really are written Taigi, see [WATCHLIST.md](WATCHLIST.md)) and
   [MozTW](https://github.com/moztw) CC0 sentence collections, plus a short list of everyday phrases
   (多謝, 歹勢, 我愛你 …). Spoken text counts for 70%.
 

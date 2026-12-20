@@ -17,7 +17,7 @@ import collections, csv, json, math, os, re, sys, zipfile
 
 PUBLIC = "--public" in sys.argv
 DATA, CORPUS, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:3]
-REV = "2026-12-20.2"
+REV = "2026-12-22"
 CJK = r"㐀-鿿豈-﫿\U00020000-\U0003ffff"
 LAT = r"A-Za-zÀ-ɏ̀-ͯ͘ⁿ"
 
@@ -140,17 +140,46 @@ def segmenter(cnt, total):
     return seg
 
 
+# Not every subtitle track tagged as Taigi is written Taigi: some channels write Mandarin, Cantonese or
+# classical Chinese under that tag. A file counts only when it has enough of the function words Mandarin
+# does not use (公視 has about 11 per 100 Hanji, Mandarin text under 2) and few characters the dictionaries
+# lack. Same rule as the keyboard project's model build (taigi-keyboard/tools/build_lm.py).
+TAIGI_MARK = re.compile("[欲毋佮咧袂遮閣予乎啥按怎嘛矣伊阮恁𪜶彼]")
+HEAD_CHARS = {c for h in HEADS for c in h}
+
+
+def subtitle_lines(path):
+    prev, lines = None, []
+    for ln in open(path, encoding="utf-8"):
+        ln = re.sub(r"<[^>]+>", "", ln).strip()
+        if ln and "-->" not in ln and not ln.startswith(("WEBVTT", "Kind:", "Language:")) and ln != prev:
+            prev = ln
+            lines.append(ln)
+    return lines
+
+
+def looks_taigi(lines):
+    text = "".join(lines)
+    han = re.findall(rf"[{CJK}]", text)
+    if not han:
+        return False
+    return len(TAIGI_MARK.findall(text)) / len(han) >= 0.03 and sum(c not in HEAD_CHARS for c in han) / len(han) <= 0.03
+
+
 def spoken_texts():
     yt = os.path.join(APPS, "taigi-corpora", "youtube")
     if os.path.isdir(yt):
+        kept = skipped = 0
         for fn in sorted(os.listdir(yt)):
             if fn.endswith(".vtt"):
-                prev = None
-                for ln in open(os.path.join(yt, fn), encoding="utf-8"):
-                    ln = re.sub(r"<[^>]+>", "", ln).strip()
-                    if ln and "-->" not in ln and not ln.startswith(("WEBVTT", "Kind:", "Language:")) and ln != prev:
-                        prev = ln
-                        yield fn, ln
+                lines = subtitle_lines(os.path.join(yt, fn))
+                if not looks_taigi(lines):
+                    skipped += 1
+                    continue
+                kept += 1
+                for ln in lines:
+                    yield fn, ln
+        print(f"subtitle files: {kept} used, {skipped} left out as not written Taigi")
     dirs = [os.path.join(APPS, "taigi-keyboard", "tools", "corpora", "moztw-cc0")]
     if not PUBLIC:
         dirs.append(os.path.join(APPS, "taigi-corpora", "moztw-moe"))
