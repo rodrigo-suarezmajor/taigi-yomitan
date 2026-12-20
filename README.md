@@ -18,6 +18,7 @@ and import them in Yomitan under Settings → Dictionaries → Import. They upda
 | `taigi-itaigi.zip` | iTaigi 華台對照典: community-contributed modern words | 20,864 | CC0 |
 | `taigi-maryknoll.zip` | Maryknoll 台英辭典 (1976): Taigi words with English definitions | 55,903 | CC BY-NC-SA 3.0 TW |
 | `taigi-embree.zip` | Embree 台英辭典 (1973): English definitions, parts of speech, classifiers | 36,800 | CC BY-NC-SA 3.0 TW |
+| `taigi-lomaji.zip` | 台羅索引: find words by Tâi-lô typed without tone marks (`tng-khi`, `tng khi`, `tngkhi` → 轉去 tńg-khì) | 71,637 spellings | index of the three Mandarin dictionaries |
 | `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~27,000 | see below |
 
 Set Yomitan's language to Chinese. To sort results by frequency, pick 台語詞頻 as the frequency sorting

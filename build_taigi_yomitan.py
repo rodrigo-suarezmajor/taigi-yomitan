@@ -7,7 +7,7 @@ dictionary and the Anki cards share the same tone and sandhi rules: Hanji are
 coloured by the spoken tone (rule-based sandhi), Tâi-lô by the written tone.
 Each coloured syllable is a span with data-sc-tone="0..9"; styles.css colours them.
 """
-import csv, json, os, re, sys, zipfile
+import csv, json, os, re, sys, unicodedata, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # tones.py: the taigi-anki project's copy when it sits next to this folder, else the copy in this repo
@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-20.7"
+REV = "2026-12-21"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -377,3 +377,49 @@ if all(os.path.exists(os.path.join(DATA, e[0])) for e in ENG):
     _idx = hanji_by_reading()
     for e in ENG:
         build_english(*e, _idx)
+
+
+# ---------- 6. 台羅索引: look words up by Tâi-lô typed without tone marks ----------
+# Yomitan matches text against headwords and readings exactly, so "tng-khi" never finds tńg-khì.
+# This index has the toneless spelling as headword (with hyphens, with spaces and run together) and lists
+# the words read that way, most common first; each Hanji links to its full entries.
+def toneless(rd):
+    t = unicodedata.normalize("NFD", rd)
+    t = "".join(c for c in t if not unicodedata.combining(c)).replace("ⁿ", "nn")
+    return re.sub(r"[\s\-]+", "-", t.lower()).strip("-")
+
+
+def build_index():
+    # order by the frequency list built by build_taigi_freq.py (run it first), if it is there
+    counts, fz = {}, os.path.join(OUT, "taigi-freq.zip")
+    if os.path.exists(fz):
+        with zipfile.ZipFile(fz) as z:
+            for n in z.namelist():
+                if n.startswith("term_meta"):
+                    for t, _, v in json.loads(z.read(n)):
+                        counts[t] = 1_000_000 - v["value"]
+    words = {}  # toneless key -> {(hanji, reading)}
+    for fname in ("KauiokpooTaigiSutian.csv", "TaihoaSoanntengTuichiautian.csv", "iTaigiHoataiTuichiautian.csv"):
+        for r in rows(fname):
+            forms = [x.strip() for x in re.split(r"[/、]", r.get("HanLoTaibunKip") or "") if HANJI_ONLY.match(x.strip())]
+            for rd in readings(r.get("KipUnicode")) + readings((r.get("KipUnicodeOthers") or "").replace("、", "/")):
+                k = toneless(rd)
+                if k and re.fullmatch(r"[a-z\-]+", k):
+                    for h in forms:
+                        words.setdefault(k, {})[(h, rd)] = None
+    entries, seq = [], 5_000_000
+    for k, pairs in words.items():
+        seq += 1
+        ordered = sorted(pairs, key=lambda p_: -counts.get(p_[0], 0))[:30]
+        items = [{"tag": "li", "content": [{"tag": "a", "href": f"?query={h}&wildcards=off", "content": h}, f" {rd}"]}
+                 for h, rd in ordered]
+        gloss = [sc([{"tag": "ul", "style": {"listStyleType": "none", "paddingLeft": "0"}, "content": items}])]
+        score = max(counts.get(h, 0) for h, _ in ordered)
+        for form in dict.fromkeys([k, k.replace("-", " "), k.replace("-", "")]):
+            entries.append([form, "", "", "", score, gloss, seq, ""])
+    write_dict("taigi-lomaji", "台羅索引",
+               "台羅索引 — look Taigi words up by Tâi-lô typed without tone marks (tng-khi, tng khi, tngkhi → 轉去 tńg-khì).",
+               "Index of the Hanji and readings in 教育部台語辭典, 台華線頂對照典 and iTaigi (via ChhoeTaigi 找台語).", entries)
+
+
+build_index()
