@@ -1,0 +1,30 @@
+/* Taigi profile – Yomitan custom popup CSS (Settings → Appearance → Custom CSS).
+   Makes the dictionary's tone-coloured line (Hanji by spoken tone + Tâi-lô by written tone)
+   the top of each entry instead of Yomitan's own uncoloured headword. */
+
+/* 1. Hide Yomitan's headword + reading when the entry's first definition has a coloured line
+      (entries without one keep the normal headword) */
+.entry:has(.definition-item:first-child [data-sc-taigi="head"]) .headword-list {
+    display: none;
+}
+
+/* 2. Coloured line once per entry: large in the first definition, hidden in the others */
+.definition-item:first-child [data-sc-taigi="head"] {
+    font-size: 1.6em;
+    line-height: 1.3;
+    margin-bottom: 0.3em !important;
+}
+.definition-item:not(:first-child) [data-sc-taigi="head"] {
+    display: none;
+}
+
+/* 3. Dictionary label below its definition, so the coloured line sits at the very top */
+.definition-item-content {
+    display: flex;
+    flex-direction: column;
+}
+.definition-item-content > .definition-tag-list {
+    order: 1;
+    margin-top: 0.2em;
+    opacity: 0.7;
+}
