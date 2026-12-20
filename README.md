@@ -13,7 +13,7 @@ and import them in Yomitan under Settings → Dictionaries → Import. They upda
 
 | File | Contents | Entries | Licence of the data |
 |---|---|---|---|
-| `taigi-moe.zip` | 教育部臺灣台語常用詞辭典: Mandarin definitions, parts of speech, Taigi example sentences | 25,211 | CC BY-ND 3.0 TW |
+| `taigi-moe.zip` | 教育部臺灣台語常用詞辭典: Mandarin definitions, parts of speech, Taigi example sentences | 30,644 | CC BY-ND 3.0 TW |
 | `taigi-taihoa.zip` | 台華線頂對照典: Taigi words with their Mandarin equivalents | 60,716 | CC BY-SA 4.0 |
 | `taigi-itaigi.zip` | iTaigi 華台對照典: community-contributed modern words | 16,851 | CC0 |
 | `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~27,000 | see below |
@@ -31,6 +31,8 @@ dictionary.
 
   The sandhi rules are in `tones.py` (general sandhi, neutral-tone particles, directional complements;
   after 駱嘉鵬, 台灣閩南語的連讀變調和語言節奏). They are rule-based, so expect some mistakes.
+- The 教育部 dictionary is the exception: it is kept as published, with one entry per dictionary entry and
+  reading and without tone colours.
 - `popup.css` is optional custom CSS for Yomitan (Settings → Appearance → Custom CSS) that shows the
   coloured line in place of Yomitan's own headword.
 
