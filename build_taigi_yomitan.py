@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-21.4"
+REV = "2026-12-22"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -208,34 +208,21 @@ def rows(fname):
 def build_moe():
     # Kept as published (CC BY-ND): one entry per dictionary entry and reading, in the dictionary's order.
     plain_entries, seen, alt_entries = [], set(), []
-    # Entries of the same Hanji that name each other's reading as 又音 (千: tshian 文 / tshing 白) are one word
-    # with several readings: they share a sequence number, so Yomitan can show them as one entry.
+    # 又音 means two things in this dictionary. A reading that has its own entry (會: ē / huē / kuè) is a
+    # different word and stays a separate entry. One that is only mentioned (馬上: má-siōng, 又音 má-siāng)
+    # is a variant pronunciation: it becomes a second reading of the same entry.
     all_rows = list(rows("KauiokpooTaigiSutian.csv"))
-    group = {int(r["DictWordID"]): int(r["DictWordID"]) for r in all_rows}
-
-    def find(x):
-        while group[x] != x:
-            group[x] = group[group[x]]
-            x = group[x]
-        return x
-    by_hanji = {}
+    own_readings = {}  # Hanji -> readings that have an entry of their own
     for r in all_rows:
-        main = set(readings(r["KipUnicode"]))
-        by_hanji.setdefault(r["HanLoTaibunKip"].strip(), []).append(
-            (int(r["DictWordID"]), main, main | set(readings(r["KipUnicodeOthers"].replace("、", "/")))))
-    for same in by_hanji.values():
-        for i, (ida, ma, alla) in enumerate(same):
-            for idb, mb, allb in same[i + 1:]:
-                if ma & allb or mb & alla:
-                    a_, b_ = find(ida), find(idb)
-                    group[max(a_, b_)] = min(a_, b_)
+        own_readings.setdefault(r["HanLoTaibunKip"].strip(), set()).update(readings(r["KipUnicode"]))
     for r in all_rows:
         row_id = int(r["DictWordID"])
-        seq = find(row_id)
+        seq = row_id
         hanji = r["HanLoTaibunKip"].strip()
         rds = readings(r["KipUnicode"])
-        # coloured line (own builds): the entry's reading first, then its 又音
-        alt_rds = [x for x in readings(r["KipUnicodeOthers"].replace("、", "/")) if x not in rds]
+        # variant pronunciations: 又音 without an entry of their own; the coloured line (own builds) shows them
+        alt_rds = [x for x in readings(r["KipUnicodeOthers"].replace("、", "/"))
+                   if x not in rds and x not in own_readings.get(hanji, ())]
         content = [x for x in [head_line(hanji, rds + alt_rds)] if x]
         senses = moe_senses(r["KaisoehHanLoKip"])
         if senses and not (len(senses) == 1 and senses[0].startswith("附錄")):
@@ -260,10 +247,7 @@ def build_moe():
         heads = [hanji] + [h for h in split_list(r["KipDictHanjiTaibunOthers"]) if h != hanji]
         for k, h in enumerate(heads):
             hseq = seq if k == 0 else 10_000_000 + seq * 100 + k
-            # 又音 (alternative readings) are entries of the same word too: with this dictionary as Yomitan's
-            # main dictionary and "Group related terms", entries of any dictionary under either reading
-            # then show as one word.
-            others = [x for x in readings(r["KipUnicodeOthers"].replace("、", "/")) if x not in rds]
+            others = alt_rds
             for rd in rds or [""]:
                 if h and (h, rd, hseq, row_id) not in seen:
                     seen.add((h, rd, hseq, row_id))
