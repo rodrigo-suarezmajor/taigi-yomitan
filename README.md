@@ -14,8 +14,8 @@ and import them in Yomitan under Settings → Dictionaries → Import. They upda
 | File | Contents | Entries | Licence of the data |
 |---|---|---|---|
 | `taigi-moe.zip` | 教育部臺灣台語常用詞辭典: Mandarin definitions, parts of speech, Taigi example sentences | 30,644 | CC BY-ND 3.0 TW |
-| `taigi-taihoa.zip` | 台華線頂對照典: Taigi words with their Mandarin equivalents | 60,716 | CC BY-SA 4.0 |
-| `taigi-itaigi.zip` | iTaigi 華台對照典: community-contributed modern words | 16,851 | CC0 |
+| `taigi-taihoa.zip` | 台華線頂對照典: Taigi words with their Mandarin equivalents | 91,349 | CC BY-SA 4.0 |
+| `taigi-itaigi.zip` | iTaigi 華台對照典: community-contributed modern words | 20,864 | CC0 |
 | `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~27,000 | see below |
 
 Set Yomitan's language to Chinese. To sort results by frequency, pick 台語詞頻 as the frequency sorting
@@ -28,8 +28,7 @@ children's programmes to full-length films, to use with these dictionaries.
 
 ## What an entry looks like
 
-- **One entry per word.** All readings of a written form sit in one entry, the most common reading first
-  (counted in a 1.1-million-word Taigi corpus).
+- **Entries as in the source dictionaries.** One entry per dictionary entry and reading.
 - **Headword = Hanji, reading = Tâi-lô** (教育部臺灣台語羅馬字拼音, lowercase). POJ is shown in the entry.
 - **Tone colours.** Each entry starts with a coloured line: the Hanji coloured by the tone you actually
   say (after tone sandhi), the Tâi-lô by the written tone. Colours follow the light and dark theme.
@@ -74,9 +73,6 @@ python3 build_taigi_freq.py --public data kip/JSON格式資料 dist-public
 ```bash
 python3 build_taigi_yomitan.py --public data dist-public
 ```
-
-Run the frequency build first: it writes `data/reading_freq.json`, which orders the readings inside each
-entry.
 
 ## Credits and licences
 

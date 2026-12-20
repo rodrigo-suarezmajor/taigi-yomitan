@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-20.3"
+REV = "2026-12-20.4"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -203,52 +203,6 @@ def rows(fname):
         yield from csv.DictReader(f)
 
 
-def norm(poj):
-    """Numbered POJ -> reading key, same as build_taigi_freq.py."""
-    s = re.sub(r"[（(][^)）]*[)）]", "", (poj or "").split("/")[0]).lower()
-    s = re.sub(r"[\s\-]+", "-", s).strip("-").replace("ou", "oo")
-    return "-".join(re.sub(r"[14]$", "", x) for x in s.split("-") if x)
-
-
-# Corpus counts per (headword, reading) from build_taigi_freq.py: the most used reading comes first.
-RF_PATH = os.path.join(DATA, "reading_freq.json")
-READING_FREQ = json.load(open(RF_PATH, encoding="utf-8")) if os.path.exists(RF_PATH) else {}
-
-
-class Merged:
-    """One entry per headword: every reading and sense of that written form in a single popup entry,
-    ordered by how often each reading occurs in the corpus (dictionary order for ties).
-    Reading field = the most frequent reading; all readings show in the head lines."""
-
-    def __init__(self):
-        self.items = {}  # headword -> {"seq", "score", "parts": [(rkey, reading, blocks)], "keys": set()}
-
-    def add(self, expr, reading, blocks, seq, score=0, key=None, rkey=""):
-        expr = (expr or "").strip()
-        if not expr:
-            return
-        it = self.items.setdefault(expr, {"seq": seq, "score": score, "parts": [], "keys": set()})
-        it["score"] = max(it["score"], score)
-        if key in it["keys"]:
-            return
-        it["keys"].add(key)
-        it["parts"].append((rkey, reading or "", blocks))
-
-    def entries(self):
-        out = []
-        for h, it in self.items.items():
-            rf = READING_FREQ.get(h, {})
-            parts = sorted(it["parts"], key=lambda p: -rf.get(p[0], 0))
-            blocks = []
-            for _, _, b in parts:
-                if blocks:
-                    blocks.append({"tag": "div", "style": {"borderStyle": "solid none none none", "borderWidth": "1px 0 0 0", "borderColor": "#8884", "marginTop": "0.4em", "marginBottom": "0.4em"}})
-                blocks += b
-            rd = parts[0][1]
-            out.append([h, rd if rd != h else "", "", "", it["score"], [sc(blocks)], it["seq"], ""])
-        return out
-
-
 # ---------- 1. 教育部臺灣台語常用詞辭典 ----------
 def build_moe():
     # Kept as published (CC BY-ND): one entry per dictionary entry and reading, in the dictionary's order.
@@ -299,35 +253,26 @@ def build_moe():
 
 # ---------- 2. 台華線頂對照典 / 3. iTaigi ----------
 def build_pairs(fname, name, title, description, attribution, seq_offset):
-    groups = {}  # (headword, readings) -> {"seq", "hoabun": [], "poj": [], "by": []}
+    entries, seen = [], set()
     for r in rows(fname):
+        seq = seq_offset + int(r["DictWordID"])
         hoabun = (r.get("HoaBun") or "").strip()
         if not hoabun:
             continue
-        rds = tuple(readings(r["KipUnicode"]))
-        heads = [x.strip() for x in (r.get("HanLoTaibunKip") or "").split("/") if x.strip()] or [r["KipUnicode"]]
-        for h in heads:
-            g = groups.setdefault((h, rds), {"seq": seq_offset + int(r["DictWordID"]), "hoabun": [], "poj": [], "by": [],
-                                               "rkey": norm(r.get("PojInput"))})
-            for x in hoabun.split("/"):
-                if x.strip() and x.strip() not in g["hoabun"]:
-                    g["hoabun"].append(x.strip())
-            for x in readings(r.get("PojUnicode")):
-                if x not in g["poj"]:
-                    g["poj"].append(x)
-            by = r.get("DataProvidedBy") or ""
-            if by and by != "匿名" and by not in g["by"]:
-                g["by"].append(by)
-    m = Merged()
-    for (h, rds), g in groups.items():
-        content = [x for x in [head_line(h, list(rds))] if x]
-        content.append({"tag": "div", "content": "、".join(g["hoabun"])})
-        if g["poj"]:
-            content.append(line("白話字：", "、".join(g["poj"]), {**SMALL, "color": "#888"}))
-        if g["by"]:
-            content.append(line("提供：", "、".join(g["by"]), {**SMALL, "color": "#888"}))
-        m.add(h, rds[0] if rds else "", content, g["seq"], key=rds, rkey=g["rkey"])
-    write_dict(name, title, description, attribution, m.entries())
+        rds = readings(r["KipUnicode"])
+        heads = [x.strip() for x in (r.get("HanLoTaibunKip") or "").split("/") if x.strip()]
+        content = [x for x in [head_line(heads[0], rds) if heads else None] if x]
+        content.append({"tag": "div", "content": hoabun})
+        if r.get("PojUnicode"):
+            content.append(line("白話字：", "、".join(readings(r["PojUnicode"])), {**SMALL, "color": "#888"}))
+        if r.get("DataProvidedBy") and r["DataProvidedBy"] != "匿名":
+            content.append(line("提供：", r["DataProvidedBy"], {**SMALL, "color": "#888"}))
+        for h in heads or [r["KipUnicode"]]:
+            for rd in rds or [""]:
+                if h and (h, rd, seq) not in seen:
+                    seen.add((h, rd, seq))
+                    entries.append([h, rd if rd != h else "", "", "", 0, [sc(content)], seq, ""])
+    write_dict(name, title, description, attribution, entries)
 
 
 build_moe()
