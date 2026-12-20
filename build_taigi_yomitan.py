@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-20.2"
+REV = "2026-12-20.3"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -251,11 +251,11 @@ class Merged:
 
 # ---------- 1. 教育部臺灣台語常用詞辭典 ----------
 def build_moe():
-    # The public build (--public) keeps the dictionary as published (CC BY-ND): one entry per dictionary
-    # entry and reading, in the dictionary's order, without tone colours.
+    # Kept as published (CC BY-ND): one entry per dictionary entry and reading, in the dictionary's order.
+    # The public build (--public) also leaves out the tone colours.
     global PLAIN
     PLAIN = PUBLIC
-    m, plain_entries, seen = Merged(), [], set()
+    plain_entries, seen = [], set()
     for r in rows("KauiokpooTaigiSutian.csv"):
         seq = int(r["DictWordID"])
         hanji = r["HanLoTaibunKip"].strip()
@@ -284,20 +284,17 @@ def build_moe():
         heads = [hanji] + [h for h in split_list(r["KipDictHanjiTaibunOthers"]) if h != hanji]
         for k, h in enumerate(heads):
             hseq = seq if k == 0 else 10_000_000 + seq * 100 + k
-            if PLAIN:
-                for rd in rds or [""]:
-                    if h and (h, rd, hseq) not in seen:
-                        seen.add((h, rd, hseq))
-                        plain_entries.append([h, rd if rd != h else "", "", "", score, [sc(content)], hseq, ""])
-            else:
-                m.add(h, rds[0] if rds else "", content, hseq, score, key=seq, rkey=norm(r.get("PojInput")))
+            for rd in rds or [""]:
+                if h and (h, rd, hseq) not in seen:
+                    seen.add((h, rd, hseq))
+                    plain_entries.append([h, rd if rd != h else "", "", "", score, [sc(content)], hseq, ""])
     PLAIN = False
     write_dict(
         "taigi-moe", "教育部台語辭典",
         "教育部臺灣台語常用詞辭典 — 漢字台文、教育部羅馬拼音、華文解說kap例句。",
         "© 中華民國教育部, CC BY-ND 3.0 TW (https://sutian.moe.edu.tw). Data via ChhoeTaigi 找台語. "
         "Entries are reproduced as published, converted to the Yomitan format.",
-        plain_entries if PUBLIC else m.entries())
+        plain_entries)
 
 
 # ---------- 2. 台華線頂對照典 / 3. iTaigi ----------
