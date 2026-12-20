@@ -17,7 +17,7 @@ import collections, csv, json, math, os, re, sys, zipfile
 
 PUBLIC = "--public" in sys.argv
 DATA, CORPUS, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:3]
-REV = "2026-12-20"
+REV = "2026-12-20.2"
 CJK = r"㐀-鿿豈-﫿\U00020000-\U0003ffff"
 LAT = r"A-Za-zÀ-ɏ̀-ͯ͘ⁿ"
 
@@ -109,11 +109,11 @@ for cands, k in ambiguous:  # pass 2: ambiguous reading -> its dominant headword
 
 # ---- spoken Taigi: everyday words the (mostly literary) corpus under-counts ----
 # Sources, all Hanji text split into dictionary words by the most likely split:
-#   1. 公視台語台 and other Taigi subtitle tracks (../taigi-corpora/youtube/*.vtt, © their owners: personal build only)
+#   1. 公視台語台 and other Taigi subtitle tracks (../taigi-corpora/youtube/*.vtt); only word counts leave this script
 #   2. MozTW sentence collections (CC0: ../taigi-keyboard/tools/corpora/moztw-cc0; 教育部 ones in
 #      ../taigi-corpora/moztw-moe: personal build only)
 #   3. ../taigi-keyboard/tools/common_phrases.tsv: hand-set counts for phrases like 我愛你, 多謝, 歹勢
-# --public leaves out everything that is not CC0/own work.
+# --public leaves out the 教育部 sentence collection and adds the update links.
 APPS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEADS = set(heads_readings)
 MAXLEN = 6
@@ -142,7 +142,7 @@ def segmenter(cnt, total):
 
 def spoken_texts():
     yt = os.path.join(APPS, "taigi-corpora", "youtube")
-    if not PUBLIC and os.path.isdir(yt):
+    if os.path.isdir(yt):
         for fn in sorted(os.listdir(yt)):
             if fn.endswith(".vtt"):
                 prev = None
@@ -225,10 +225,10 @@ with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         "description": f"Taigi word frequency rank (1 = most common). Written Taigi: {NW:,} words of the "
                        "教育部臺灣閩南語字詞頻調查 corpus (楊允言 2009; folk stories, drama, interviews, songs, novels, "
                        f"textbooks). Spoken Taigi: {int(NS):,} words of "
-                       + ("CC0 sentence collections (MozTW)" if PUBLIC else "subtitles and sentence collections")
+                       + "Taigi subtitles and sentence collections"
                        + f", weighted {WS:.0%} so everyday words rank higher. Counts only, no corpus text.",
         "attribution": "Word counts: 教育部臺灣閩南語字詞頻調查 (github.com/Taiwanese-Corpus/Ungian_2009_KIPsupin); "
-                       "MozTW sentence collections (CC0). Headwords: ChhoeTaigi 找台語.",
+                       "Taigi subtitle tracks; MozTW sentence collections (CC0). Headwords: ChhoeTaigi 找台語.",
     }
     if PUBLIC:
         RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"

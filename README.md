@@ -15,7 +15,7 @@ and import them in Yomitan under Settings → Dictionaries → Import. They upda
 |---|---|---|---|
 | `taigi-taihoa.zip` | 台華線頂對照典: Taigi words with their Mandarin equivalents | 60,716 | CC BY-SA 4.0 |
 | `taigi-itaigi.zip` | iTaigi 華台對照典: community-contributed modern words | 16,851 | CC0 |
-| `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~25,000 | see below |
+| `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~27,000 | see below |
 
 Set Yomitan's language to Chinese. To sort results by frequency, pick 台語詞頻 as the frequency sorting
 dictionary.
@@ -41,8 +41,9 @@ literary count:
 - **Written:** word counts from the 教育部臺灣閩南語字詞頻調查 corpus (楊允言 2009,
   [Taiwanese-Corpus/Ungian_2009_KIPsupin](https://github.com/Taiwanese-Corpus/Ungian_2009_KIPsupin)):
   folk stories, drama, interviews, songs, novels, textbooks.
-- **Spoken:** [MozTW](https://github.com/moztw) CC0 sentence collections, plus a short list of everyday
-  phrases (多謝, 歹勢, 我愛你 …).
+- **Spoken:** about 500,000 words of Taigi subtitles (公視台語台 and other channels) and
+  [MozTW](https://github.com/moztw) CC0 sentence collections, plus a short list of everyday phrases
+  (多謝, 歹勢, 我愛你 …). Spoken text counts for 70%.
 
 The file holds ranks only, no corpus text.
 
@@ -74,5 +75,6 @@ entry.
 - Dictionary data: [ChhoeTaigi 找台語](https://chhoe.taigi.info/) database.
   - 台華線頂對照典: 鄭良偉、楊允言 et al., CC BY-SA 4.0. `taigi-taihoa.zip` is shared under the same licence.
   - iTaigi 華台對照典: CC0.
-- Frequency counts: 教育部臺灣閩南語字詞頻調查 corpus (楊允言 2009) and MozTW CC0 sentences.
+- Frequency counts: 教育部臺灣閩南語字詞頻調查 corpus (楊允言 2009), Taigi subtitle tracks and MozTW CC0
+  sentences. Word counts only.
 - Code in this repository (build scripts, `tones.py`, `popup.css`): MIT.
