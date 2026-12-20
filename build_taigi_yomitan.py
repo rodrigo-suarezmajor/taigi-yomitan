@@ -32,7 +32,7 @@ def clean_reading(s):
 
 
 def readings(field):
-    return [r for r in (clean_reading(x) for x in (field or "").split("/")) if r]
+    return [r for r in (clean_reading(x) for x in re.split(r"[/、]", field or "")) if r]
 
 
 def split_list(field):
