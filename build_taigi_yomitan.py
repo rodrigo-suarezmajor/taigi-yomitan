@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-20.5"
+REV = "2026-12-20.6"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -315,20 +315,30 @@ def build_english(fname, name, title, description, attribution, seq_offset, idx)
         if not eng:
             continue
         seq = seq_offset + int(r["DictWordID"])
-        rds = readings(r["KipUnicode"])
+        kip = r["KipUnicode"] or ""
         hoabun = [x.strip() for x in re.split(r"[/、,，;；]", r.get("HoaBun") or "") if x.strip()]
-        heads = []
-        for rd in rds:
+        # "bû-huat, bô huat-tōo" = 無法，沒辦法: alternatives in one field, each with its own Mandarin
+        # equivalent. Sentences and proverbs (capitalised) also contain commas and stay whole.
+        alts = [x.strip() for x in kip.split(",")]
+        paired = len(alts) > 1 and len(alts) == len(hoabun) and not kip[:1].isupper()
+        rds = [clean_reading(x) for x in alts if clean_reading(x)] if paired else readings(kip)
+        by_reading = {}  # reading -> headwords
+        for k, rd in enumerate(rds):
+            own = [hoabun[k]] if paired else hoabun
             cands = idx.get(reading_key(rd), [])
-            same = [h for h in cands if h in hoabun]
-            share = [h for h in cands if any(set(h) & set(x) for x in hoabun)]
-            heads += same or share[:2] or cands[:1]
-        heads = list(dict.fromkeys(heads))
-        if heads:
+            same = [h for h in cands if h in own]
+            share = [h for h in cands if any(set(h) & set(x) for x in own)]
+            by_reading[rd] = list(dict.fromkeys(same or share[:2] or cands[:1]))
+        if any(by_reading.values()):
             n_dict += 1
-        else:
-            heads = [x for x in hoabun if HANJI_ONLY.match(x)][:1]
-            n_hoa += bool(heads)
+        fallback = [x for x in hoabun if HANJI_ONLY.match(x)]
+        for k, rd in enumerate(rds):
+            if not by_reading[rd]:
+                by_reading[rd] = ([hoabun[k]] if HANJI_ONLY.match(hoabun[k]) else []) if paired else fallback[:1]
+        if not any(by_reading.values()):
+            by_reading = {rd: [] for rd in rds}
+        elif not n_dict or not any(idx.get(reading_key(rd)) for rd in rds):
+            n_hoa += 1
         content = []
         pos = (r.get("Abbreviation") or "").strip()
         first = [{"tag": "span", "style": {"fontSize": "80%", "color": "#888", "marginRight": "0.4em"}, "content": f"[{pos}]"}] if pos else []
@@ -343,7 +353,7 @@ def build_english(fname, name, title, description, attribution, seq_offset, idx)
             content.append(line("白話字：", "、".join(readings(r["PojUnicode"])), {**SMALL, "color": "#888"}))
         gloss = [sc(content)]
         for rd in rds or [""]:
-            for h in heads + ([rd] if rd else []):
+            for h in by_reading.get(rd, []) + ([rd] if rd else []):
                 if (h, rd, seq) not in seen:
                     seen.add((h, rd, seq))
                     entries.append([h, rd if rd != h else "", "", "", 0, gloss, seq, ""])
