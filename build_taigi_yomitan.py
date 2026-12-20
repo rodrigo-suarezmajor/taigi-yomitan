@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-20.6"
+REV = "2026-12-20.7"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -236,7 +236,11 @@ def build_moe():
         heads = [hanji] + [h for h in split_list(r["KipDictHanjiTaibunOthers"]) if h != hanji]
         for k, h in enumerate(heads):
             hseq = seq if k == 0 else 10_000_000 + seq * 100 + k
-            for rd in rds or [""]:
+            # 又音 (alternative readings) are entries of the same word too: with this dictionary as Yomitan's
+            # main dictionary and "Group related terms", entries of any dictionary under either reading
+            # then show as one word.
+            others = [x for x in readings(r["KipUnicodeOthers"].replace("、", "/")) if x not in rds]
+            for rd in (rds + others) or [""]:
                 if h and (h, rd, hseq) not in seen:
                     seen.add((h, rd, hseq))
                     plain_entries.append([h, rd if rd != h else "", "", "", score, [sc(content)], hseq, ""])
