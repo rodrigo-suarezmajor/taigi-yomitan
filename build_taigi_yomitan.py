@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-21.2"
+REV = "2026-12-21.3"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -207,9 +207,31 @@ def rows(fname):
 # ---------- 1. 教育部臺灣台語常用詞辭典 ----------
 def build_moe():
     # Kept as published (CC BY-ND): one entry per dictionary entry and reading, in the dictionary's order.
-    plain_entries, seen = [], set()
-    for r in rows("KauiokpooTaigiSutian.csv"):
-        seq = int(r["DictWordID"])
+    plain_entries, seen, alt_entries = [], set(), []
+    # Entries of the same Hanji that name each other's reading as 又音 (千: tshian 文 / tshing 白) are one word
+    # with several readings: they share a sequence number, so Yomitan can show them as one entry.
+    all_rows = list(rows("KauiokpooTaigiSutian.csv"))
+    group = {int(r["DictWordID"]): int(r["DictWordID"]) for r in all_rows}
+
+    def find(x):
+        while group[x] != x:
+            group[x] = group[group[x]]
+            x = group[x]
+        return x
+    by_hanji = {}
+    for r in all_rows:
+        main = set(readings(r["KipUnicode"]))
+        by_hanji.setdefault(r["HanLoTaibunKip"].strip(), []).append(
+            (int(r["DictWordID"]), main, main | set(readings(r["KipUnicodeOthers"].replace("、", "/")))))
+    for same in by_hanji.values():
+        for i, (ida, ma, alla) in enumerate(same):
+            for idb, mb, allb in same[i + 1:]:
+                if ma & allb or mb & alla:
+                    a_, b_ = find(ida), find(idb)
+                    group[max(a_, b_)] = min(a_, b_)
+    for r in all_rows:
+        row_id = int(r["DictWordID"])
+        seq = find(row_id)
         hanji = r["HanLoTaibunKip"].strip()
         rds = readings(r["KipUnicode"])
         content = [x for x in [head_line(hanji, rds)] if x]
@@ -240,10 +262,17 @@ def build_moe():
             # main dictionary and "Group related terms", entries of any dictionary under either reading
             # then show as one word.
             others = [x for x in readings(r["KipUnicodeOthers"].replace("、", "/")) if x not in rds]
-            for rd in (rds + others) or [""]:
-                if h and (h, rd, hseq) not in seen:
+            for rd in rds or [""]:
+                if h and (h, rd, hseq, row_id) not in seen:
+                    seen.add((h, rd, hseq, row_id))
                     seen.add((h, rd, hseq))
                     plain_entries.append([h, rd if rd != h else "", "", "", score, [sc(content)], hseq, ""])
+            for rd in others:
+                alt_entries.append((h, rd, hseq, score, content))
+    for h, rd, hseq, score, content in alt_entries:  # a 又音 that no entry of the word has as its own reading
+        if h and (h, rd, hseq) not in seen:
+            seen.add((h, rd, hseq))
+            plain_entries.append([h, rd if rd != h else "", "", "", score, [sc(content)], hseq, ""])
     write_dict(
         "taigi-moe", "教育部台語辭典",
         "教育部臺灣台語常用詞辭典 — 漢字台文、教育部羅馬拼音、華文解說kap例句。",
