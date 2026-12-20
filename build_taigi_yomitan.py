@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-21"
+REV = "2026-12-21.2"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -326,6 +326,11 @@ def build_english(fname, name, title, description, attribution, seq_offset, idx)
         alts = [x.strip() for x in kip.split(",")]
         paired = len(alts) > 1 and len(alts) == len(hoabun) and not kip[:1].isupper()
         rds = [clean_reading(x) for x in alts if clean_reading(x)] if paired else readings(kip)
+        # "má-siān/siōng" = má-siān or má-siōng: a shorter alternative replaces the last syllables
+        if not paired and len(rds) > 1 and " " not in rds[0]:
+            first = rds[0].split("-")
+            rds = [rds[0]] + ["-".join(first[:-len(x.split("-"))] + x.split("-"))
+                              if " " not in x and len(x.split("-")) < len(first) else x for x in rds[1:]]
         by_reading = {}  # reading -> headwords
         for k, rd in enumerate(rds):
             own = [hoabun[k]] if paired else hoabun
@@ -360,7 +365,8 @@ def build_english(fname, name, title, description, attribution, seq_offset, idx)
             for h in by_reading.get(rd, []) + ([rd] if rd else []):
                 if (h, rd, seq) not in seen:
                     seen.add((h, rd, seq))
-                    entries.append([h, rd if rd != h else "", "", "", 0, gloss, seq, ""])
+                    head = head_line(h, [rd]) if (not PLAIN and h != rd) else None  # own builds: tone-coloured line
+                    entries.append([h, rd if rd != h else "", "", "", 0, [sc([head] + content)] if head else gloss, seq, ""])
     print(f"{name}: Hanji from the Taigi dictionaries for {n_dict} entries, from the Mandarin equivalent for {n_hoa}")
     write_dict(name, title, description, attribution, entries)
 
