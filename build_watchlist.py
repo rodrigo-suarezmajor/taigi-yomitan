@@ -82,8 +82,11 @@ print(f"{len(videos)} videos with written-Taigi subtitles, {sum(map(len, by_chan
 START = {  # channel -> level, in the order of the "Where to start" table
     "小行星樂樂TV": 1, "樂樂 TV": 1, "呆呆伙伴 - DaiDai Friends": 1,
     "Taiwan Bar": 2, "Knowledge Through Taiwanese": 2,
-    "DAY DAY 台語台": 3, "公視台語台": 3, "何春木文教基金會": 3,
+    "公視台語台": 3, "公視台語台-台灣新眼界": 3, "DAY DAY 台語台": 3,
 }
+ORDER = {c: i for i, c in enumerate(START)}
+NOTE = {"何春木文教基金會": "The audio of these videos is Mandarin; only the subtitles are Taigi. Useful for reading practice, not for listening."}
+LAST = set(NOTE)
 
 
 def anchor(name):
@@ -91,7 +94,7 @@ def anchor(name):
     return "#" + a
 
 
-channels = sorted(by_channel, key=lambda c: (START.get(c, 9), -len(by_channel[c]), c))
+channels = sorted(by_channel, key=lambda c: (c in LAST, START.get(c, 9), ORDER.get(c, 99), -len(by_channel[c]), c))
 out = ["# Taigi watch list · 台語影片清單", "",
        "YouTube videos with a Taigi Hanji subtitle track (台文字幕), which is what you need to look words up with",
        "Yomitan while you watch.", "",
@@ -107,7 +110,7 @@ out = ["# Taigi watch list · 台語影片清單", "",
        "## Where to start", "", "| Level | Channels | Why |", "|---|---|---|"]
 why = {1: ("Beginner", "Children's programmes: short episodes, slow and clear speech, everyday words"),
        2: ("Lower intermediate", "Short explainers at natural speed"),
-       3: ("Intermediate and up", "Full-length drama, documentaries and talks, several accents and registers")}
+       3: ("Advanced", "Full-length drama, documentaries and talks, several accents and registers")}
 for lv, (name, reason) in why.items():
     cs = [c for c in channels if START.get(c) == lv]
     if cs:
@@ -121,6 +124,8 @@ for c in channels:
         continue
     hours = sum(m for _, _, m in vs) / 60
     out += [f"## {c}", "", f"{len(vs)} videos, about {hours:.1f} hours." if hours >= 1 else f"{len(vs)} videos, about {round(hours * 60)} minutes.", ""]
+    if c in NOTE:
+        out += [NOTE[c], ""]
     out += [f"- [{t}](https://www.youtube.com/watch?v={v}) ({m} min)" for t, v, m in vs] + [""]
 if small:
     out += ["## Single videos from other channels", ""]

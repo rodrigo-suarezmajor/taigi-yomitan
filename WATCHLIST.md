@@ -20,8 +20,8 @@ be Mandarin, Cantonese or romanization only are left out.
 | Level | Channels | Why |
 |---|---|---|
 | Beginner | [樂樂 TV](#樂樂-tv), [呆呆伙伴 - DaiDai Friends](#呆呆伙伴---daidai-friends) | Children's programmes: short episodes, slow and clear speech, everyday words |
-| Lower intermediate | [Knowledge Through Taiwanese](#knowledge-through-taiwanese), [Taiwan Bar](#taiwan-bar) | Short explainers at natural speed |
-| Intermediate and up | [何春木文教基金會](#何春木文教基金會), [DAY DAY 台語台](#day-day-台語台), [公視台語台](#公視台語台) | Full-length drama, documentaries and talks, several accents and registers |
+| Lower intermediate | [Taiwan Bar](#taiwan-bar), [Knowledge Through Taiwanese](#knowledge-through-taiwanese) | Short explainers at natural speed |
+| Advanced | [公視台語台](#公視台語台), [公視台語台-台灣新眼界](#公視台語台-台灣新眼界), [DAY DAY 台語台](#day-day-台語台) | Full-length drama, documentaries and talks, several accents and registers |
 
 ## 樂樂 TV
 
@@ -173,6 +173,27 @@ be Mandarin, Cantonese or romanization only are left out.
 - [台語動畫《台灣味ê料理救援隊》EP12 - 冬節團圓，逐个來so圓](https://www.youtube.com/watch?v=nbLKScQL6wM) (4 min)
 - [台語動畫《台灣味ê料理救援隊》EP13 完結篇 - 祝福・圓滿・紅龜粿](https://www.youtube.com/watch?v=mXU5ciXBktg) (5 min)
 
+## Taiwan Bar
+
+16 videos, about 2.0 hours.
+
+- [【台語有字幕】「台灣人」是日本萬國博覽會ê展覽品？台灣佇百外冬前按怎展予世界看？-《新．動畫台灣史》EP6｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=OZMNGpl8V1s) (9 min)
+- [【台語有字幕】人民ê喊喝！台灣人ê社會運動（拍謝少年來矣！）-《新．動畫台灣史》EP9｜臺灣吧 Taiwan Bar ft. @sorryyouth](https://www.youtube.com/watch?v=Opg54SaoPFw) (12 min)
+- [【台語有字幕】傳教、shopping、弄小動物仔？十九世紀外國人佇台灣ê行程祕笈！-《新．動畫台灣史》EP5｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=7dXP4IWhmcI) (10 min)
+- [【台語有字幕】原住民ê祖先是in！？siáng是頭一個台灣人？-《新．動畫台灣史》EP1｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=ReHMRSoi7q4) (10 min)
+- [【台語有字幕】台灣人嘛捌是盤牆ê高手！？「番界」ê身世大解密-《新．動畫台灣史》EP4｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=Bb0bgZgwF4c) (9 min)
+- [【台語有字幕】文字予大水沖去矣？無要緊！台灣ê原住民靠這步咧傳承歷史-《新．動畫台灣史》EP2｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=OLhD0_W3ZH8) (8 min)
+- [【台語有字幕】是貴是賤？ka̋ng逼抑是被逼？戰後台灣「外省人」ê悲歡世界。-《新．動畫台灣史》EP8｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=FwqF2yhs1kY) (11 min)
+- [【台語有字幕】海上權力ê捙拚注！鄭成功家族ê恩怨情仇，是按怎改變台灣ê歷史？-《新．動畫台灣史》EP3｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=pHX60-fnAx8) (10 min)
+- [【台語有字幕】用台語嘛會通！來聽新ê「動畫台灣史」講台海危機 -《新．動畫台灣史》EP0｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=2G6cfKx_Elc) (8 min)
+- [【台語有字幕】皇民抑是戰犯？戰爭之下ê台灣人按怎生活？-《新．動畫台灣史》EP7｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=zWGpxCHtEx4) (10 min)
+- [二林蔗農，拿起甘蔗與鋤頭反抗政府財團的故事 -《動畫臺灣史》臺語版 EP3.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=UdbRWgga6V0) (3 min)
+- [小單元-『不是228的228事件』臺灣吧 -第5.5集 臺語版](https://www.youtube.com/watch?v=V5h_42m9bl0) (8 min)
+- [戰後母國變敵國！他究竟是臺灣人、日本人？還是中國人？ -《動畫臺灣史》臺語版 EP4.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=ZP0fvBjWePE) (4 min)
+- [政府帶頭賣鴉片賺大錢！ -《動畫臺灣史》臺語版 EP0.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=I-FNWb090a4) (3 min)
+- [日治時期現代化 與 原住民文化的破壞 -《動畫臺灣史》臺語版 EP1.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=6yhLdIe32Cs) (3 min)
+- [解開了纏足封印，女性就從束縛中解放了嗎？ -《動畫臺灣史》臺語版 EP2.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=PAS7K8vaFUI) (3 min)
+
 ## Knowledge Through Taiwanese
 
 36 videos, about 7.3 hours.
@@ -214,74 +235,29 @@ be Mandarin, Cantonese or romanization only are left out.
 - [郭華仁 20181122 成大 基改孟山都的真面目 6-6 (台語字幕)](https://www.youtube.com/watch?v=baZWRcxwnnY) (7 min)
 - [鄭憲君 20191216 一 6-9PM 成大 四界朗塊AI (到處都在AI) 預告](https://www.youtube.com/watch?v=WtHFHDJBLkI) (1 min)
 
-## Taiwan Bar
+## 公視台語台
 
-16 videos, about 2.0 hours.
+13 videos, about 3.7 hours.
 
-- [【台語有字幕】「台灣人」是日本萬國博覽會ê展覽品？台灣佇百外冬前按怎展予世界看？-《新．動畫台灣史》EP6｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=OZMNGpl8V1s) (9 min)
-- [【台語有字幕】人民ê喊喝！台灣人ê社會運動（拍謝少年來矣！）-《新．動畫台灣史》EP9｜臺灣吧 Taiwan Bar ft. @sorryyouth](https://www.youtube.com/watch?v=Opg54SaoPFw) (12 min)
-- [【台語有字幕】傳教、shopping、弄小動物仔？十九世紀外國人佇台灣ê行程祕笈！-《新．動畫台灣史》EP5｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=7dXP4IWhmcI) (10 min)
-- [【台語有字幕】原住民ê祖先是in！？siáng是頭一個台灣人？-《新．動畫台灣史》EP1｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=ReHMRSoi7q4) (10 min)
-- [【台語有字幕】台灣人嘛捌是盤牆ê高手！？「番界」ê身世大解密-《新．動畫台灣史》EP4｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=Bb0bgZgwF4c) (9 min)
-- [【台語有字幕】文字予大水沖去矣？無要緊！台灣ê原住民靠這步咧傳承歷史-《新．動畫台灣史》EP2｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=OLhD0_W3ZH8) (8 min)
-- [【台語有字幕】是貴是賤？ka̋ng逼抑是被逼？戰後台灣「外省人」ê悲歡世界。-《新．動畫台灣史》EP8｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=FwqF2yhs1kY) (11 min)
-- [【台語有字幕】海上權力ê捙拚注！鄭成功家族ê恩怨情仇，是按怎改變台灣ê歷史？-《新．動畫台灣史》EP3｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=pHX60-fnAx8) (10 min)
-- [【台語有字幕】用台語嘛會通！來聽新ê「動畫台灣史」講台海危機 -《新．動畫台灣史》EP0｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=2G6cfKx_Elc) (8 min)
-- [【台語有字幕】皇民抑是戰犯？戰爭之下ê台灣人按怎生活？-《新．動畫台灣史》EP7｜臺灣吧 Taiwan Bar](https://www.youtube.com/watch?v=zWGpxCHtEx4) (10 min)
-- [二林蔗農，拿起甘蔗與鋤頭反抗政府財團的故事 -《動畫臺灣史》臺語版 EP3.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=UdbRWgga6V0) (3 min)
-- [小單元-『不是228的228事件』臺灣吧 -第5.5集 臺語版](https://www.youtube.com/watch?v=V5h_42m9bl0) (8 min)
-- [戰後母國變敵國！他究竟是臺灣人、日本人？還是中國人？ -《動畫臺灣史》臺語版 EP4.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=ZP0fvBjWePE) (4 min)
-- [政府帶頭賣鴉片賺大錢！ -《動畫臺灣史》臺語版 EP0.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=I-FNWb090a4) (3 min)
-- [日治時期現代化 與 原住民文化的破壞 -《動畫臺灣史》臺語版 EP1.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=6yhLdIe32Cs) (3 min)
-- [解開了纏足封印，女性就從束縛中解放了嗎？ -《動畫臺灣史》臺語版 EP2.5｜臺灣吧TaiwanBar](https://www.youtube.com/watch?v=PAS7K8vaFUI) (3 min)
+- [【欲看佗一齣】公視台語台上活跳節目預告 0929 ft.又仁 ＠YouJen](https://www.youtube.com/watch?v=1tG3ivINvDk) (5 min)
+- [台灣才毋是荷蘭的好奶牛【灣來是按呢】EP1](https://www.youtube.com/watch?v=uOO63z1u1qM) (10 min)
+- [台語新詞啥人知 EP06 「饒舌」台語按怎講](https://www.youtube.com/watch?v=yxxFC-X1I30) (5 min)
+- [台語新詞啥人知 EP07 「游泳」台語按怎講](https://www.youtube.com/watch?v=FpsJnWOW4Hk) (6 min)
+- [台語新詞啥人知 EP09 「大冰奶」台語按怎講](https://www.youtube.com/watch?v=U7BvNhcucmM) (6 min)
+- [台語新詞啥人知 EP11「火龍果、藍莓」台語按怎講](https://www.youtube.com/watch?v=9IAoIEdJsVE) (5 min)
+- [台語新詞啥人知 EP12「羊駝」台語按怎講](https://www.youtube.com/watch?v=nNLgSdCL6rg) (5 min)
+- [台語新詞啥人知 EP18「多肉植物 芬多精」台語按怎講](https://www.youtube.com/watch?v=EVnu-TV3Qgo) (5 min)
+- [成功台語歌廳SHOW  國立成功大學主辦 公視台語台錄製](https://www.youtube.com/watch?v=tKhzTrMnLeI) (136 min)
+- [政府倩鬼刣人？陳文成案、林宅血案，干焦受難者的政治暗殺？【法現大代誌】EP4 台語版｜主持人 陳信聰](https://www.youtube.com/watch?v=xkDt7Szpc9s) (15 min)
+- [是按怎台語「茶tê」會變做英語「Tea」？【是按怎按呢講】EP5](https://www.youtube.com/watch?v=XTdsfk7l7C4) (6 min)
+- [是按怎台語佮韓語有的遮爾成？【是按怎按呢講】EP4 대만어와 한국어는 왜 이렇게 비슷할까요？](https://www.youtube.com/watch?v=d_RKwpI6cD8) (9 min)
+- [是按怎泰國人嘛咧講臺語？【是按怎按呢講】EP6](https://www.youtube.com/watch?v=l7QSCixT_tw) (7 min)
 
-## 何春木文教基金會
+## 公視台語台-台灣新眼界
 
-43 videos, about 21.2 hours.
+1 videos, about 14 minutes.
 
-- [以政治服務文學-王世勛](https://www.youtube.com/watch?v=8sjkB-JvHjQ) (29 min)
-- [兒童詩人-林武憲](https://www.youtube.com/watch?v=XQB12Zui_k4) (28 min)
-- [冷冽的文學精靈-馮青(上)](https://www.youtube.com/watch?v=K-P-7IOPqpM) (28 min)
-- [冷冽的文學精靈-馮青(下)](https://www.youtube.com/watch?v=kaoncn8qSAM) (27 min)
-- [原住民女性書寫-利格拉樂阿烏](https://www.youtube.com/watch?v=FJld6aCF8pE) (30 min)
-- [台灣女性文學研究-邱貴芬](https://www.youtube.com/watch?v=-TQ9R10qkak) (27 min)
-- [台灣文學的驕傲-陳千武](https://www.youtube.com/watch?v=fKlqYa3KdkU) (55 min)
-- [台語詩人-林沈默](https://www.youtube.com/watch?v=wDyghiX-0rs) (27 min)
-- [在詩中流浪的雁-白萩](https://www.youtube.com/watch?v=XXy-FEwdqro) (28 min)
-- [尋訪土地的素顏-康原](https://www.youtube.com/watch?v=EIoGqcmuoB0) (28 min)
-- [小說家-李喬](https://www.youtube.com/watch?v=StNVpNXQWMk) (28 min)
-- [彰藝園布袋戲-陳峰煙](https://www.youtube.com/watch?v=pJCIJ4hZr20) (60 min)
-- [從打牛湳村來的作家-宋澤萊](https://www.youtube.com/watch?v=Zj66FjXO-fw) (28 min)
-- [文化獵人-瓦歷斯諾幹](https://www.youtube.com/watch?v=1tnOsu1SRCY) (29 min)
-- [書寫歷史的畫家-謝里法(上)](https://www.youtube.com/watch?v=CEXBgoNvexU) (29 min)
-- [書寫歷史的畫家-謝里法(下)](https://www.youtube.com/watch?v=vjHKsbPvC6Q) (28 min)
-- [木雕薪傳大師-施鎮洋](https://www.youtube.com/watch?v=-KrbgGGnY9M) (30 min)
-- [泰雅編織三部曲](https://www.youtube.com/watch?v=GDeyrjpoADk) (27 min)
-- [流浪的台語尖兵-陳明仁(上)](https://www.youtube.com/watch?v=sI1G00bbJQQ) (29 min)
-- [流浪的台語尖兵-陳明仁(下)](https://www.youtube.com/watch?v=is7Qa8zAbe0) (28 min)
-- [玻璃工藝大師-黃安福](https://www.youtube.com/watch?v=b1szuva2KGw) (30 min)
-- [現代派本土詩人-林亨泰](https://www.youtube.com/watch?v=MvLk7dXa5hA) (29 min)
-- [生態作家-陳月霞(上)](https://www.youtube.com/watch?v=nxZiGUfnb90) (26 min)
-- [生態作家-陳月霞(下)](https://www.youtube.com/watch?v=gFL9T7aEQhY) (25 min)
-- [生態作家-陳玉峰](https://www.youtube.com/watch?v=s2YSgnXGnUc) (27 min)
-- [異質的靈魂-陳明台](https://www.youtube.com/watch?v=H0RtgvcYQm8) (26 min)
-- [硯雕藝術家-董坐](https://www.youtube.com/watch?v=2ajOs4yxWd4) (29 min)
-- [童話台灣歷史-許盧千惠](https://www.youtube.com/watch?v=oW7bOkkBmDg) (29 min)
-- [竹編薪傳大師-李榮烈](https://www.youtube.com/watch?v=Qm7uljne_-A) (30 min)
-- [筆耕鄉土-洪中周](https://www.youtube.com/watch?v=gmEEVgoyw4E) (28 min)
-- [絲布童玩藝術家-尤金科](https://www.youtube.com/watch?v=Dpl4vvtfwow) (29 min)
-- [綻放文學生命之花-楊翠](https://www.youtube.com/watch?v=Bnb2LeHFoMg) (29 min)
-- [草編國寶阿嬤-柯莊屘](https://www.youtube.com/watch?v=hy4jCmOkr5E) (30 min)
-- [薪傳獎北管先生-林水金](https://www.youtube.com/watch?v=8mlPZ3YztAI) (29 min)
-- [藥學詩人-詹冰](https://www.youtube.com/watch?v=TNFetv9HJhY) (29 min)
-- [蛋雕藝術家-簡長順](https://www.youtube.com/watch?v=E2X8fp9vnKc) (28 min)
-- [詩人-岩上](https://www.youtube.com/watch?v=muVPscr2o_E) (29 min)
-- [詩人-路寒袖](https://www.youtube.com/watch?v=UzNJRcfX76s) (29 min)
-- [諷筆戲人生-潘榮禮](https://www.youtube.com/watch?v=82aR16HTRDE) (29 min)
-- [農村詩人-吳晟](https://www.youtube.com/watch?v=4Fk9mP2xFfw) (30 min)
-- [金雕工藝-鄭應諧](https://www.youtube.com/watch?v=ez0yMMI9Fr8) (30 min)
-- [錫藝薪傳大師-陳萬能](https://www.youtube.com/watch?v=26llmkb1950) (27 min)
-- [鐵道詩人-錦連](https://www.youtube.com/watch?v=k5LEhvi62OQ) (25 min)
+- [台灣新眼界．文化新台灣｜郭重興 大稻埕郭怡美冊店的故事 20230626](https://www.youtube.com/watch?v=OQn8boqBF4Q) (14 min)
 
 ## DAY DAY 台語台
 
@@ -319,24 +295,6 @@ be Mandarin, Cantonese or romanization only are left out.
 - [【飄撇討海人】](https://www.youtube.com/watch?v=aS9RfX8mMs8) (48 min)
 - [楊小黎勇奪金鐘影后🏆【啥人顧性命】完整版｜台式黑色喜劇！為了讓植物人家人醒來，展開一場荒謬騙局｜楊小黎 吳政迪 方文琳 夏靖庭 黃迪揚｜台語有影｜國片｜輔十二級｜金鐘60電視電影女主角｜台文CC字幕](https://www.youtube.com/watch?v=ptk-bCiSRSo) (83 min)
 - [金鐘61入圍導演獎！吳米森作品【等待】電視電影完整版｜橫跨1947、1967 和1987三個年代，上演時空虐戀｜李宗霖 楊欣儀 戴立忍｜愛情｜公視台語台｜台語有影｜華文/台文CC字幕｜ENG CC](https://www.youtube.com/watch?v=nHrXKVGZaxc) (90 min)
-
-## 公視台語台
-
-13 videos, about 3.7 hours.
-
-- [【欲看佗一齣】公視台語台上活跳節目預告 0929 ft.又仁 ＠YouJen](https://www.youtube.com/watch?v=1tG3ivINvDk) (5 min)
-- [台灣才毋是荷蘭的好奶牛【灣來是按呢】EP1](https://www.youtube.com/watch?v=uOO63z1u1qM) (10 min)
-- [台語新詞啥人知 EP06 「饒舌」台語按怎講](https://www.youtube.com/watch?v=yxxFC-X1I30) (5 min)
-- [台語新詞啥人知 EP07 「游泳」台語按怎講](https://www.youtube.com/watch?v=FpsJnWOW4Hk) (6 min)
-- [台語新詞啥人知 EP09 「大冰奶」台語按怎講](https://www.youtube.com/watch?v=U7BvNhcucmM) (6 min)
-- [台語新詞啥人知 EP11「火龍果、藍莓」台語按怎講](https://www.youtube.com/watch?v=9IAoIEdJsVE) (5 min)
-- [台語新詞啥人知 EP12「羊駝」台語按怎講](https://www.youtube.com/watch?v=nNLgSdCL6rg) (5 min)
-- [台語新詞啥人知 EP18「多肉植物 芬多精」台語按怎講](https://www.youtube.com/watch?v=EVnu-TV3Qgo) (5 min)
-- [成功台語歌廳SHOW  國立成功大學主辦 公視台語台錄製](https://www.youtube.com/watch?v=tKhzTrMnLeI) (136 min)
-- [政府倩鬼刣人？陳文成案、林宅血案，干焦受難者的政治暗殺？【法現大代誌】EP4 台語版｜主持人 陳信聰](https://www.youtube.com/watch?v=xkDt7Szpc9s) (15 min)
-- [是按怎台語「茶tê」會變做英語「Tea」？【是按怎按呢講】EP5](https://www.youtube.com/watch?v=XTdsfk7l7C4) (6 min)
-- [是按怎台語佮韓語有的遮爾成？【是按怎按呢講】EP4 대만어와 한국어는 왜 이렇게 비슷할까요？](https://www.youtube.com/watch?v=d_RKwpI6cD8) (9 min)
-- [是按怎泰國人嘛咧講臺語？【是按怎按呢講】EP6](https://www.youtube.com/watch?v=l7QSCixT_tw) (7 min)
 
 ## 成功台語 Sîngkong Tâigí
 
@@ -600,6 +558,56 @@ be Mandarin, Cantonese or romanization only are left out.
 - [《清飄 飄撇》袖子朗誦+講解](https://www.youtube.com/watch?v=Co-kG6uLoJQ) (1 min)
 - [袖子Hsiu Tzu【南投好𨑨迌 Nantou is a Place for a Good Time】｜台語詩．朗誦．三塊板](https://www.youtube.com/watch?v=HZ1yPY08Zs8) (1 min)
 
+## 何春木文教基金會
+
+43 videos, about 21.2 hours.
+
+The audio of these videos is Mandarin; only the subtitles are Taigi. Useful for reading practice, not for listening.
+
+- [以政治服務文學-王世勛](https://www.youtube.com/watch?v=8sjkB-JvHjQ) (29 min)
+- [兒童詩人-林武憲](https://www.youtube.com/watch?v=XQB12Zui_k4) (28 min)
+- [冷冽的文學精靈-馮青(上)](https://www.youtube.com/watch?v=K-P-7IOPqpM) (28 min)
+- [冷冽的文學精靈-馮青(下)](https://www.youtube.com/watch?v=kaoncn8qSAM) (27 min)
+- [原住民女性書寫-利格拉樂阿烏](https://www.youtube.com/watch?v=FJld6aCF8pE) (30 min)
+- [台灣女性文學研究-邱貴芬](https://www.youtube.com/watch?v=-TQ9R10qkak) (27 min)
+- [台灣文學的驕傲-陳千武](https://www.youtube.com/watch?v=fKlqYa3KdkU) (55 min)
+- [台語詩人-林沈默](https://www.youtube.com/watch?v=wDyghiX-0rs) (27 min)
+- [在詩中流浪的雁-白萩](https://www.youtube.com/watch?v=XXy-FEwdqro) (28 min)
+- [尋訪土地的素顏-康原](https://www.youtube.com/watch?v=EIoGqcmuoB0) (28 min)
+- [小說家-李喬](https://www.youtube.com/watch?v=StNVpNXQWMk) (28 min)
+- [彰藝園布袋戲-陳峰煙](https://www.youtube.com/watch?v=pJCIJ4hZr20) (60 min)
+- [從打牛湳村來的作家-宋澤萊](https://www.youtube.com/watch?v=Zj66FjXO-fw) (28 min)
+- [文化獵人-瓦歷斯諾幹](https://www.youtube.com/watch?v=1tnOsu1SRCY) (29 min)
+- [書寫歷史的畫家-謝里法(上)](https://www.youtube.com/watch?v=CEXBgoNvexU) (29 min)
+- [書寫歷史的畫家-謝里法(下)](https://www.youtube.com/watch?v=vjHKsbPvC6Q) (28 min)
+- [木雕薪傳大師-施鎮洋](https://www.youtube.com/watch?v=-KrbgGGnY9M) (30 min)
+- [泰雅編織三部曲](https://www.youtube.com/watch?v=GDeyrjpoADk) (27 min)
+- [流浪的台語尖兵-陳明仁(上)](https://www.youtube.com/watch?v=sI1G00bbJQQ) (29 min)
+- [流浪的台語尖兵-陳明仁(下)](https://www.youtube.com/watch?v=is7Qa8zAbe0) (28 min)
+- [玻璃工藝大師-黃安福](https://www.youtube.com/watch?v=b1szuva2KGw) (30 min)
+- [現代派本土詩人-林亨泰](https://www.youtube.com/watch?v=MvLk7dXa5hA) (29 min)
+- [生態作家-陳月霞(上)](https://www.youtube.com/watch?v=nxZiGUfnb90) (26 min)
+- [生態作家-陳月霞(下)](https://www.youtube.com/watch?v=gFL9T7aEQhY) (25 min)
+- [生態作家-陳玉峰](https://www.youtube.com/watch?v=s2YSgnXGnUc) (27 min)
+- [異質的靈魂-陳明台](https://www.youtube.com/watch?v=H0RtgvcYQm8) (26 min)
+- [硯雕藝術家-董坐](https://www.youtube.com/watch?v=2ajOs4yxWd4) (29 min)
+- [童話台灣歷史-許盧千惠](https://www.youtube.com/watch?v=oW7bOkkBmDg) (29 min)
+- [竹編薪傳大師-李榮烈](https://www.youtube.com/watch?v=Qm7uljne_-A) (30 min)
+- [筆耕鄉土-洪中周](https://www.youtube.com/watch?v=gmEEVgoyw4E) (28 min)
+- [絲布童玩藝術家-尤金科](https://www.youtube.com/watch?v=Dpl4vvtfwow) (29 min)
+- [綻放文學生命之花-楊翠](https://www.youtube.com/watch?v=Bnb2LeHFoMg) (29 min)
+- [草編國寶阿嬤-柯莊屘](https://www.youtube.com/watch?v=hy4jCmOkr5E) (30 min)
+- [薪傳獎北管先生-林水金](https://www.youtube.com/watch?v=8mlPZ3YztAI) (29 min)
+- [藥學詩人-詹冰](https://www.youtube.com/watch?v=TNFetv9HJhY) (29 min)
+- [蛋雕藝術家-簡長順](https://www.youtube.com/watch?v=E2X8fp9vnKc) (28 min)
+- [詩人-岩上](https://www.youtube.com/watch?v=muVPscr2o_E) (29 min)
+- [詩人-路寒袖](https://www.youtube.com/watch?v=UzNJRcfX76s) (29 min)
+- [諷筆戲人生-潘榮禮](https://www.youtube.com/watch?v=82aR16HTRDE) (29 min)
+- [農村詩人-吳晟](https://www.youtube.com/watch?v=4Fk9mP2xFfw) (30 min)
+- [金雕工藝-鄭應諧](https://www.youtube.com/watch?v=ez0yMMI9Fr8) (30 min)
+- [錫藝薪傳大師-陳萬能](https://www.youtube.com/watch?v=26llmkb1950) (27 min)
+- [鐵道詩人-錦連](https://www.youtube.com/watch?v=k5LEhvi62OQ) (25 min)
+
 ## Single videos from other channels
 
 - [【瞎胖廣播劇團】x【莊庭瑜】台語獨角廣播劇《我的爸爸》](https://www.youtube.com/watch?v=tCvqHhSM44o) (22 min), BlindFatty瞎胖廣播劇團
@@ -611,7 +619,6 @@ be Mandarin, Cantonese or romanization only are left out.
 - [《酒斟予滿》孫二娘台語慢搖開唱！十字坡變Live現場｜水滸英雄AI原創MV｜亂世群音錄 #孫二娘 #台語歌 #水滸傳](https://www.youtube.com/watch?v=OHwM--opi6k) (4 min), 亂世群音錄 Heroes Chronicle Music
 - [諸葛亮《借一陣東風》｜台語慢搖 LIVE｜Zhuge Liang #Shorts](https://www.youtube.com/watch?v=-hJzgfbLzKw) (1 min), 亂世群音錄 Heroes Chronicle Music
 - [做伴Podcast｜心事藏在母語裡？諮商心理師黃雅羚談台語心理諮商(純聲音)](https://www.youtube.com/watch?v=seS49RbHW-U) (37 min), 做伴
-- [台灣新眼界．文化新台灣｜郭重興 大稻埕郭怡美冊店的故事 20230626](https://www.youtube.com/watch?v=OQn8boqBF4Q) (14 min), 公視台語台-台灣新眼界
 - [沈伯洋｜洋流｜一首歌回顧他的成長與人生軌跡｜台語版](https://www.youtube.com/watch?v=griG__f7aQQ) (5 min), 台灣視界∣Taiwan & Beyond
 - [400年前的閩南語，台灣人還聽得懂嗎？｜國語・台語雙語音軌](https://www.youtube.com/watch?v=ILBD7LNClg8) (12 min), 史料现场
 - [第11篇 跋落去田溝仔](https://www.youtube.com/watch?v=XZpMBYJZ9uE) (6 min), 吳武宗
