@@ -17,6 +17,13 @@
 .definition-item:not(:first-child) [data-sc-taigi="head"] {
     display: none;
 }
+/* 2b. A word with several 教育部 entries (千: tshian 文 / tshing 白): each further 教育部 entry keeps its
+       own coloured line, so every reading is visible with its definition */
+.definition-item:not(:first-child)[data-dictionary="教育部台語辭典"] [data-sc-taigi="head"] {
+    display: block;
+    font-size: 1.25em;
+    line-height: 1.3;
+}
 
 /* 3. Dictionary label below its definition, so the coloured line sits at the very top */
 .definition-item-content {

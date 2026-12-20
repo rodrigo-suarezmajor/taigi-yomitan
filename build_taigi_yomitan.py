@@ -20,7 +20,7 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-21.3"
+REV = "2026-12-21.4"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -234,7 +234,9 @@ def build_moe():
         seq = find(row_id)
         hanji = r["HanLoTaibunKip"].strip()
         rds = readings(r["KipUnicode"])
-        content = [x for x in [head_line(hanji, rds)] if x]
+        # coloured line (own builds): the entry's reading first, then its 又音
+        alt_rds = [x for x in readings(r["KipUnicodeOthers"].replace("、", "/")) if x not in rds]
+        content = [x for x in [head_line(hanji, rds + alt_rds)] if x]
         senses = moe_senses(r["KaisoehHanLoKip"])
         if senses and not (len(senses) == 1 and senses[0].startswith("附錄")):
             content.append({"tag": "ol", "content": [sense_node(s) for s in senses]})
