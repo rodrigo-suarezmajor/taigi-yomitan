@@ -16,11 +16,11 @@ TONES_DIR = os.environ.get("TAIGI_TONES_DIR") or (_anki if os.path.exists(os.pat
 sys.path.insert(0, TONES_DIR)
 from tones import colorize  # noqa: E402
 
-PUBLIC = "--public" in sys.argv  # only the freely licensed dictionaries (no 教育部, CC BY-ND), with update links
+PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-16.2"
+REV = "2026-12-20"
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -268,7 +268,7 @@ def build_moe():
         if r["Opposite"]:
             content.append(line("反義：", r["Opposite"], SMALL))
         if r["KipDictDialects"]:
-            content.append(line("各地講法：", r["KipDictDialects"][:300], SMALL))
+            content.append(line("各地講法：", r["KipDictDialects"], SMALL))
         if r["PojUnicode"]:
             content.append(line("白話字：", "、".join(readings(r["PojUnicode"])), {**SMALL, "color": "#888"}))
         score = 10 if r["KipDictWordProperty"] != "附-百家姓" else -10
@@ -279,7 +279,8 @@ def build_moe():
     write_dict(
         "taigi-moe", "教育部台語辭典",
         "教育部臺灣台語常用詞辭典 — 漢字台文、教育部羅馬拼音、華文解說kap例句。",
-        "© 中華民國教育部, CC BY-ND 3.0 TW. Data via ChhoeTaigi 找台語. Personal use only; do not redistribute.",
+        "© 中華民國教育部, CC BY-ND 3.0 TW (https://sutian.moe.edu.tw). Data via ChhoeTaigi 找台語. "
+        "Entries are reproduced as published, converted to the Yomitan format; tone colours are display styling.",
         m.entries())
 
 
@@ -316,8 +317,7 @@ def build_pairs(fname, name, title, description, attribution, seq_offset):
     write_dict(name, title, description, attribution, m.entries())
 
 
-if not PUBLIC:
-    build_moe()
+build_moe()
 build_pairs(
     "TaihoaSoanntengTuichiautian.csv", "taigi-taihoa", "台華線頂對照典",
     "台文華文線頂辭典 — 台語詞kap對應華文。",

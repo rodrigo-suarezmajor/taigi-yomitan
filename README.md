@@ -13,6 +13,7 @@ and import them in Yomitan under Settings → Dictionaries → Import. They upda
 
 | File | Contents | Entries | Licence of the data |
 |---|---|---|---|
+| `taigi-moe.zip` | 教育部臺灣台語常用詞辭典: Mandarin definitions, parts of speech, Taigi example sentences | 25,211 | CC BY-ND 3.0 TW |
 | `taigi-taihoa.zip` | 台華線頂對照典: Taigi words with their Mandarin equivalents | 60,716 | CC BY-SA 4.0 |
 | `taigi-itaigi.zip` | iTaigi 華台對照典: community-contributed modern words | 16,851 | CC0 |
 | `taigi-freq.zip` | 台語詞頻: frequency rank, 1 = most common | ~27,000 | see below |
@@ -73,6 +74,8 @@ entry.
 ## Credits and licences
 
 - Dictionary data: [ChhoeTaigi 找台語](https://chhoe.taigi.info/) database.
+  - 教育部臺灣台語常用詞辭典: © 中華民國教育部, CC BY-ND 3.0 TW. The entries are reproduced as published and
+    only converted to the Yomitan format; `taigi-moe.zip` stays under that licence.
   - 台華線頂對照典: 鄭良偉、楊允言 et al., CC BY-SA 4.0. `taigi-taihoa.zip` is shared under the same licence.
   - iTaigi 華台對照典: CC0.
 - Frequency counts: 教育部臺灣閩南語字詞頻調查 corpus (楊允言 2009), Taigi subtitle tracks and MozTW CC0
