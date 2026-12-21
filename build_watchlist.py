@@ -73,7 +73,7 @@ with open(META, "w", encoding="utf-8") as f:
 
 by_channel = collections.defaultdict(list)
 for vid in videos:
-    if vid in meta:
+    if vid in meta and meta[vid][1] not in SKIP:
         title, channel, minutes = meta[vid]
         by_channel[channel].append((title, vid, int(float(minutes or 0)) or round(videos[vid])))
 print(f"{len(videos)} videos with written-Taigi subtitles, {sum(map(len, by_channel.values()))} listed, "
@@ -82,11 +82,10 @@ print(f"{len(videos)} videos with written-Taigi subtitles, {sum(map(len, by_chan
 START = {  # channel -> level, in the order of the "Where to start" table
     "小行星樂樂TV": 1, "樂樂 TV": 1, "呆呆伙伴 - DaiDai Friends": 1,
     "Taiwan Bar": 2, "Knowledge Through Taiwanese": 2,
-    "公視台語台": 3, "公視台語台-台灣新眼界": 3, "DAY DAY 台語台": 3,
+    "公視台語台": 3, "DAY DAY 台語台": 3, "公視台語台-台灣新眼界": 3,
 }
 ORDER = {c: i for i, c in enumerate(START)}
-NOTE = {"何春木文教基金會": "The audio of these videos is Mandarin; only the subtitles are Taigi. Useful for reading practice, not for listening."}
-LAST = set(NOTE)
+SKIP = {"何春木文教基金會"}  # Mandarin audio, only the subtitles are Taigi
 
 
 def anchor(name):
@@ -94,12 +93,12 @@ def anchor(name):
     return "#" + a
 
 
-channels = sorted(by_channel, key=lambda c: (c in LAST, START.get(c, 9), ORDER.get(c, 99), -len(by_channel[c]), c))
+channels = sorted(by_channel, key=lambda c: (START.get(c, 9), ORDER.get(c, 99), -len(by_channel[c]), c))
 out = ["# Taigi watch list · 台語影片清單", "",
        "YouTube videos with a Taigi Hanji subtitle track (台文字幕), which is what you need to look words up with",
        "Yomitan while you watch.", "",
        "Only videos whose subtitles really are written Taigi are listed: tracks tagged as Taigi that turned out to",
-       "be Mandarin, Cantonese or romanization only are left out.", "",
+       "be Mandarin, Cantonese or romanization only are left out, and so are videos spoken in Mandarin.", "",
        "**How to use it**", "",
        "1. Open a video and switch the subtitles to **台語 / Taiwanese (nan-TW)**, not the Chinese track.",
        "2. Hover a word with Yomitan to look it up in the dictionaries from this repository.",
@@ -124,8 +123,6 @@ for c in channels:
         continue
     hours = sum(m for _, _, m in vs) / 60
     out += [f"## {c}", "", f"{len(vs)} videos, about {hours:.1f} hours." if hours >= 1 else f"{len(vs)} videos, about {round(hours * 60)} minutes.", ""]
-    if c in NOTE:
-        out += [NOTE[c], ""]
     out += [f"- [{t}](https://www.youtube.com/watch?v={v}) ({m} min)" for t, v, m in vs] + [""]
 if small:
     out += ["## Single videos from other channels", ""]
