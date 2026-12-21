@@ -71,6 +71,7 @@ with open(META, "w", encoding="utf-8") as f:
     for vid, (title, channel, minutes) in sorted(meta.items()):
         f.write(f"{vid}\t{title}\t{channel}\t{minutes}\n")
 
+SKIP = {"何春木文教基金會"}  # Mandarin audio, only the subtitles are Taigi
 by_channel = collections.defaultdict(list)
 for vid in videos:
     if vid in meta and meta[vid][1] not in SKIP:
@@ -85,7 +86,6 @@ START = {  # channel -> level, in the order of the "Where to start" table
     "公視台語台": 3, "DAY DAY 台語台": 3, "公視台語台-台灣新眼界": 3,
 }
 ORDER = {c: i for i, c in enumerate(START)}
-SKIP = {"何春木文教基金會"}  # Mandarin audio, only the subtitles are Taigi
 
 
 def anchor(name):

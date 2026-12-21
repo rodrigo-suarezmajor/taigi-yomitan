@@ -4,7 +4,7 @@ YouTube videos with a Taigi Hanji subtitle track (台文字幕), which is what y
 Yomitan while you watch.
 
 Only videos whose subtitles really are written Taigi are listed: tracks tagged as Taigi that turned out to
-be Mandarin, Cantonese or romanization only are left out.
+be Mandarin, Cantonese or romanization only are left out, and so are videos spoken in Mandarin.
 
 **How to use it**
 
@@ -13,7 +13,7 @@ be Mandarin, Cantonese or romanization only are left out.
 3. With [asbplayer](https://github.com/killergerbah/asbplayer) you can also save the line, its audio and a
    screenshot as an Anki card.
 
-473 videos, about 131 hours. Subtitle tracks sometimes disappear from YouTube; the list was checked in December 2026.
+430 videos, about 110 hours. Subtitle tracks sometimes disappear from YouTube; the list was checked in December 2026.
 
 ## Where to start
 
@@ -21,7 +21,7 @@ be Mandarin, Cantonese or romanization only are left out.
 |---|---|---|
 | Beginner | [樂樂 TV](#樂樂-tv), [呆呆伙伴 - DaiDai Friends](#呆呆伙伴---daidai-friends) | Children's programmes: short episodes, slow and clear speech, everyday words |
 | Lower intermediate | [Taiwan Bar](#taiwan-bar), [Knowledge Through Taiwanese](#knowledge-through-taiwanese) | Short explainers at natural speed |
-| Advanced | [公視台語台](#公視台語台), [公視台語台-台灣新眼界](#公視台語台-台灣新眼界), [DAY DAY 台語台](#day-day-台語台) | Full-length drama, documentaries and talks, several accents and registers |
+| Advanced | [公視台語台](#公視台語台), [DAY DAY 台語台](#day-day-台語台), [公視台語台-台灣新眼界](#公視台語台-台灣新眼界) | Full-length drama, documentaries and talks, several accents and registers |
 
 ## 樂樂 TV
 
@@ -253,12 +253,6 @@ be Mandarin, Cantonese or romanization only are left out.
 - [是按怎台語佮韓語有的遮爾成？【是按怎按呢講】EP4 대만어와 한국어는 왜 이렇게 비슷할까요？](https://www.youtube.com/watch?v=d_RKwpI6cD8) (9 min)
 - [是按怎泰國人嘛咧講臺語？【是按怎按呢講】EP6](https://www.youtube.com/watch?v=l7QSCixT_tw) (7 min)
 
-## 公視台語台-台灣新眼界
-
-1 videos, about 14 minutes.
-
-- [台灣新眼界．文化新台灣｜郭重興 大稻埕郭怡美冊店的故事 20230626](https://www.youtube.com/watch?v=OQn8boqBF4Q) (14 min)
-
 ## DAY DAY 台語台
 
 32 videos, about 35.6 hours.
@@ -295,6 +289,12 @@ be Mandarin, Cantonese or romanization only are left out.
 - [【飄撇討海人】](https://www.youtube.com/watch?v=aS9RfX8mMs8) (48 min)
 - [楊小黎勇奪金鐘影后🏆【啥人顧性命】完整版｜台式黑色喜劇！為了讓植物人家人醒來，展開一場荒謬騙局｜楊小黎 吳政迪 方文琳 夏靖庭 黃迪揚｜台語有影｜國片｜輔十二級｜金鐘60電視電影女主角｜台文CC字幕](https://www.youtube.com/watch?v=ptk-bCiSRSo) (83 min)
 - [金鐘61入圍導演獎！吳米森作品【等待】電視電影完整版｜橫跨1947、1967 和1987三個年代，上演時空虐戀｜李宗霖 楊欣儀 戴立忍｜愛情｜公視台語台｜台語有影｜華文/台文CC字幕｜ENG CC](https://www.youtube.com/watch?v=nHrXKVGZaxc) (90 min)
+
+## 公視台語台-台灣新眼界
+
+1 videos, about 14 minutes.
+
+- [台灣新眼界．文化新台灣｜郭重興 大稻埕郭怡美冊店的故事 20230626](https://www.youtube.com/watch?v=OQn8boqBF4Q) (14 min)
 
 ## 成功台語 Sîngkong Tâigí
 
@@ -557,56 +557,6 @@ be Mandarin, Cantonese or romanization only are left out.
 - [《客家煙樓》袖子](https://www.youtube.com/watch?v=h1x07df7kxE) (0 min)
 - [《清飄 飄撇》袖子朗誦+講解](https://www.youtube.com/watch?v=Co-kG6uLoJQ) (1 min)
 - [袖子Hsiu Tzu【南投好𨑨迌 Nantou is a Place for a Good Time】｜台語詩．朗誦．三塊板](https://www.youtube.com/watch?v=HZ1yPY08Zs8) (1 min)
-
-## 何春木文教基金會
-
-43 videos, about 21.2 hours.
-
-The audio of these videos is Mandarin; only the subtitles are Taigi. Useful for reading practice, not for listening.
-
-- [以政治服務文學-王世勛](https://www.youtube.com/watch?v=8sjkB-JvHjQ) (29 min)
-- [兒童詩人-林武憲](https://www.youtube.com/watch?v=XQB12Zui_k4) (28 min)
-- [冷冽的文學精靈-馮青(上)](https://www.youtube.com/watch?v=K-P-7IOPqpM) (28 min)
-- [冷冽的文學精靈-馮青(下)](https://www.youtube.com/watch?v=kaoncn8qSAM) (27 min)
-- [原住民女性書寫-利格拉樂阿烏](https://www.youtube.com/watch?v=FJld6aCF8pE) (30 min)
-- [台灣女性文學研究-邱貴芬](https://www.youtube.com/watch?v=-TQ9R10qkak) (27 min)
-- [台灣文學的驕傲-陳千武](https://www.youtube.com/watch?v=fKlqYa3KdkU) (55 min)
-- [台語詩人-林沈默](https://www.youtube.com/watch?v=wDyghiX-0rs) (27 min)
-- [在詩中流浪的雁-白萩](https://www.youtube.com/watch?v=XXy-FEwdqro) (28 min)
-- [尋訪土地的素顏-康原](https://www.youtube.com/watch?v=EIoGqcmuoB0) (28 min)
-- [小說家-李喬](https://www.youtube.com/watch?v=StNVpNXQWMk) (28 min)
-- [彰藝園布袋戲-陳峰煙](https://www.youtube.com/watch?v=pJCIJ4hZr20) (60 min)
-- [從打牛湳村來的作家-宋澤萊](https://www.youtube.com/watch?v=Zj66FjXO-fw) (28 min)
-- [文化獵人-瓦歷斯諾幹](https://www.youtube.com/watch?v=1tnOsu1SRCY) (29 min)
-- [書寫歷史的畫家-謝里法(上)](https://www.youtube.com/watch?v=CEXBgoNvexU) (29 min)
-- [書寫歷史的畫家-謝里法(下)](https://www.youtube.com/watch?v=vjHKsbPvC6Q) (28 min)
-- [木雕薪傳大師-施鎮洋](https://www.youtube.com/watch?v=-KrbgGGnY9M) (30 min)
-- [泰雅編織三部曲](https://www.youtube.com/watch?v=GDeyrjpoADk) (27 min)
-- [流浪的台語尖兵-陳明仁(上)](https://www.youtube.com/watch?v=sI1G00bbJQQ) (29 min)
-- [流浪的台語尖兵-陳明仁(下)](https://www.youtube.com/watch?v=is7Qa8zAbe0) (28 min)
-- [玻璃工藝大師-黃安福](https://www.youtube.com/watch?v=b1szuva2KGw) (30 min)
-- [現代派本土詩人-林亨泰](https://www.youtube.com/watch?v=MvLk7dXa5hA) (29 min)
-- [生態作家-陳月霞(上)](https://www.youtube.com/watch?v=nxZiGUfnb90) (26 min)
-- [生態作家-陳月霞(下)](https://www.youtube.com/watch?v=gFL9T7aEQhY) (25 min)
-- [生態作家-陳玉峰](https://www.youtube.com/watch?v=s2YSgnXGnUc) (27 min)
-- [異質的靈魂-陳明台](https://www.youtube.com/watch?v=H0RtgvcYQm8) (26 min)
-- [硯雕藝術家-董坐](https://www.youtube.com/watch?v=2ajOs4yxWd4) (29 min)
-- [童話台灣歷史-許盧千惠](https://www.youtube.com/watch?v=oW7bOkkBmDg) (29 min)
-- [竹編薪傳大師-李榮烈](https://www.youtube.com/watch?v=Qm7uljne_-A) (30 min)
-- [筆耕鄉土-洪中周](https://www.youtube.com/watch?v=gmEEVgoyw4E) (28 min)
-- [絲布童玩藝術家-尤金科](https://www.youtube.com/watch?v=Dpl4vvtfwow) (29 min)
-- [綻放文學生命之花-楊翠](https://www.youtube.com/watch?v=Bnb2LeHFoMg) (29 min)
-- [草編國寶阿嬤-柯莊屘](https://www.youtube.com/watch?v=hy4jCmOkr5E) (30 min)
-- [薪傳獎北管先生-林水金](https://www.youtube.com/watch?v=8mlPZ3YztAI) (29 min)
-- [藥學詩人-詹冰](https://www.youtube.com/watch?v=TNFetv9HJhY) (29 min)
-- [蛋雕藝術家-簡長順](https://www.youtube.com/watch?v=E2X8fp9vnKc) (28 min)
-- [詩人-岩上](https://www.youtube.com/watch?v=muVPscr2o_E) (29 min)
-- [詩人-路寒袖](https://www.youtube.com/watch?v=UzNJRcfX76s) (29 min)
-- [諷筆戲人生-潘榮禮](https://www.youtube.com/watch?v=82aR16HTRDE) (29 min)
-- [農村詩人-吳晟](https://www.youtube.com/watch?v=4Fk9mP2xFfw) (30 min)
-- [金雕工藝-鄭應諧](https://www.youtube.com/watch?v=ez0yMMI9Fr8) (30 min)
-- [錫藝薪傳大師-陳萬能](https://www.youtube.com/watch?v=26llmkb1950) (27 min)
-- [鐵道詩人-錦連](https://www.youtube.com/watch?v=k5LEhvi62OQ) (25 min)
 
 ## Single videos from other channels
 
