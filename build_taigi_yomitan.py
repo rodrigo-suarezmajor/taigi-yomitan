@@ -7,7 +7,7 @@ dictionary and the Anki cards share the same tone and sandhi rules: Hanji are
 coloured by the spoken tone (rule-based sandhi), Tâi-lô by the written tone.
 Each coloured syllable is a span with data-sc-tone="0..9"; styles.css colours them.
 """
-import csv, json, os, re, sys, unicodedata, zipfile
+import io, csv, json, os, re, sys, unicodedata, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # tones.py: the taigi-anki project's copy when it sits next to this folder, else the copy in this repo
@@ -20,7 +20,11 @@ PUBLIC = "--public" in sys.argv  # release build: adds the update links
 DATA, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 RELEASE = "https://github.com/rodrigo-suarezmajor/taigi-yomitan/releases/latest/download"
 os.makedirs(OUT, exist_ok=True)
-REV = "2026-12-22"
+REV = "2026-12-23"
+# The ChhoeTaigi files write ten 教育部 characters with private-use code points; without their Unicode
+# characters a lookup of the real character (𪜶 in a subtitle) finds nothing.
+PUA = str.maketrans({"\ue701": "𪜶", "\ue705": "𬦰", "\ue35c": "𫝛", "\ue35d": "𫝺", "\ue703": "𫝏",
+                     "\uf5ea": "𫝻", "\uf5e7": "𰣻", "\uf5e9": "𫞼", "\uf5ee": "𫟂", "\uf5ef": "𬠖"})
 
 PAREN = re.compile(r"[（(][^)）]*[)）]")
 
@@ -201,7 +205,7 @@ def write_dict(name, title, description, attribution, entries):
 
 def rows(fname):
     with open(os.path.join(DATA, fname), encoding="utf-8-sig") as f:
-        yield from csv.DictReader(f)
+        yield from csv.DictReader(io.StringIO(f.read().translate(PUA)))
 
 
 # ---------- 1. 教育部臺灣台語常用詞辭典 ----------

@@ -13,11 +13,15 @@ Headwords/readings come from the ChhoeTaigi CSVs of the three Taigi dictionaries
 
 Usage: python3 -I build_taigi_freq.py <chhoetaigi_data_dir> <corpus_json_dir> <out_dir>
 """
-import collections, csv, json, math, os, re, sys, zipfile
+import io, collections, csv, json, math, os, re, sys, zipfile
 
 PUBLIC = "--public" in sys.argv
 DATA, CORPUS, OUT = [a for a in sys.argv[1:] if not a.startswith("--")][:3]
-REV = "2026-12-22"
+REV = "2026-12-23"
+# The ChhoeTaigi files write ten 教育部 characters with private-use code points; without their Unicode
+# characters a lookup of the real character (𪜶 in a subtitle) finds nothing.
+PUA = str.maketrans({"\ue701": "𪜶", "\ue705": "𬦰", "\ue35c": "𫝛", "\ue35d": "𫝺", "\ue703": "𫝏",
+                     "\uf5ea": "𫝻", "\uf5e7": "𰣻", "\uf5e9": "𫞼", "\uf5ee": "𫟂", "\uf5ef": "𬠖"})
 CJK = r"㐀-鿿豈-﫿\U00020000-\U0003ffff"
 LAT = r"A-Za-zÀ-ɏ̀-ͯ͘ⁿ"
 
@@ -37,7 +41,7 @@ for fname, han_col, others_col in [("KauiokpooTaigiSutian.csv", "HanLoTaibunKip"
                                    ("TaihoaSoanntengTuichiautian.csv", "HanLoTaibunKip", None),
                                    ("iTaigiHoataiTuichiautian.csv", "HanLoTaibunKip", None)]:
     with open(os.path.join(DATA, fname), encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
+        for r in csv.DictReader(io.StringIO(f.read().translate(PUA))):
             forms = [x.strip() for x in (r[han_col] or "").split("/") if x.strip()]
             if others_col:
                 forms += [x.strip() for x in re.split(r"[、/]", r[others_col] or "") if x.strip()]
